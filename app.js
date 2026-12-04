@@ -123,7 +123,6 @@
   // "Avaliar actividade" passa a "VER CONVIDADOS" e abre a lista a partir de 14/12/2026.
   (function setupListaConvidados(){
     const disponivelEm = new Date('2026-12-14T00:00:00+01:00').getTime();
-    // Acrescente os nomes confirmados dentro desta lista, um por linha:
     const convidadosAssembleia = [
       // 'Nome completo do convidado',
     ];
@@ -179,7 +178,6 @@
       box.append(heading);if(convidadosAssembleia.length)box.append(list);box.append(close);modal.append(box);document.body.append(modal);
     }
     prepararLinks();
-    // Também reaplica o texto caso algum elemento seja recriado dinamicamente.
     document.addEventListener('click',function(e){
       const el=e.target.closest('#navForm,#cardForm');
       if(!el)return;
@@ -191,6 +189,67 @@
       }
     },true);
     window.addEventListener('DOMContentLoaded',prepararLinks);
+  })();
+
+  // ASSISTENTE IA — Assembleia de Trabalhadores 2026
+  (function setupAssistenteAssembleia(){
+    if(document.getElementById('assistenteAssembleia'))return;
+    const style=document.createElement('style');
+    style.textContent=`
+      #assistenteAssembleia{position:fixed;right:16px;bottom:18px;z-index:99990;font-family:inherit}
+      #assistenteAssembleia .ai-open{border:0;border-radius:50px;padding:13px 18px;background:#087f4b;color:#fff;font-weight:700;box-shadow:0 5px 20px #0003;cursor:pointer}
+      #assistenteAssembleia .ai-window{display:none;position:fixed;right:12px;bottom:78px;width:min(calc(100vw - 24px),390px);height:min(72vh,570px);background:#fff;color:#222;border-radius:16px;box-shadow:0 12px 40px #0004;overflow:hidden;flex-direction:column;border:1px solid #ddd}
+      #assistenteAssembleia .ai-window.open{display:flex}
+      #assistenteAssembleia .ai-head{background:#087f4b;color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+      #assistenteAssembleia .ai-close{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+      #assistenteAssembleia .ai-messages{flex:1;overflow:auto;padding:12px;background:#f7f8f7}
+      #assistenteAssembleia .ai-msg{padding:10px 12px;margin:8px 0;border-radius:12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}
+      #assistenteAssembleia .ai-user{background:#dff3e8;margin-left:auto}
+      #assistenteAssembleia .ai-bot{background:#fff;border:1px solid #e5e5e5;margin-right:auto}
+      #assistenteAssembleia .ai-form{display:flex;gap:7px;padding:10px;border-top:1px solid #ddd;background:#fff}
+      #assistenteAssembleia .ai-input{min-width:0;flex:1;border:1px solid #ccc;border-radius:10px;padding:11px;font:inherit}
+      #assistenteAssembleia .ai-send{border:0;border-radius:10px;padding:0 14px;background:#f47b20;color:#fff;font-weight:700;cursor:pointer}
+      #assistenteAssembleia .ai-send:disabled{opacity:.55}
+      #assistenteAssembleia .ai-note{font-size:11px;color:#666;padding:0 10px 8px;background:#fff}
+    `;
+    document.head.append(style);
+    const root=document.createElement('div');
+    root.id='assistenteAssembleia';
+    root.innerHTML=`
+      <section class="ai-window" id="aiWindow" aria-label="Assistente virtual" aria-hidden="true">
+        <header class="ai-head"><span>Assistente da Assembleia</span><button class="ai-close" id="aiClose" aria-label="Fechar">×</button></header>
+        <div class="ai-messages" id="aiMessages" aria-live="polite">
+          <div class="ai-msg ai-bot">Olá! Sou o assistente virtual do Portal da Assembleia de Trabalhadores 2026. Posso ajudar com dúvidas sobre o programa, convidados, actividades e funcionamento do portal.</div>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <input class="ai-input" id="aiInput" maxlength="4000" placeholder="Escreva a sua pergunta…" autocomplete="off" required>
+          <button class="ai-send" id="aiSend" type="submit">Enviar</button>
+        </form>
+        <div class="ai-note">As respostas são geradas por IA. Confirme informações oficiais com a organização.</div>
+      </section>
+      <button class="ai-open" id="aiOpen" type="button">🤖 Assistente</button>`;
+    document.body.append(root);
+    const chat=root.querySelector('#aiWindow'),messages=root.querySelector('#aiMessages'),input=root.querySelector('#aiInput'),send=root.querySelector('#aiSend');
+    function openChat(){chat.classList.add('open');chat.setAttribute('aria-hidden','false');input.focus();}
+    function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');}
+    function addMessage(text,who){const b=document.createElement('div');b.className='ai-msg '+(who==='user'?'ai-user':'ai-bot');b.textContent=text;messages.append(b);messages.scrollTop=messages.scrollHeight;}
+    root.querySelector('#aiOpen').addEventListener('click',openChat);
+    root.querySelector('#aiClose').addEventListener('click',closeChat);
+    root.querySelector('#aiForm').addEventListener('submit',async e=>{
+      e.preventDefault();const message=input.value.trim();if(!message)return;
+      addMessage(message,'user');input.value='';send.disabled=true;send.textContent='…';
+      try{
+        if(!db)throw new Error('Portal não configurado com Supabase.');
+        const {data,error}=await db.functions.invoke('rapid-responder',{body:{message}});
+        if(error)throw error;
+        const answer=data&&(data.answer||data.reply||data.response||data.message);
+        if(typeof answer!=='string'||!answer.trim())throw new Error('Resposta não reconhecida.');
+        addMessage(answer.trim(),'bot');
+      }catch(err){
+        console.error('Erro no assistente IA:',err);
+        addMessage('Não consegui responder neste momento. Verifique a função rapid-responder e o segredo GEMINI_API_KEY no Supabase.','bot');
+      }finally{send.disabled=false;send.textContent='Enviar';input.focus();}
+    });
   })();
 
 })();
