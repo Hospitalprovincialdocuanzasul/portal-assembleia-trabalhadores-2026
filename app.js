@@ -127,6 +127,25 @@
     const convidadosAssembleia = [
       // 'Nome completo do convidado',
     ];
+    function mostrarAvisoConvidados(){
+      const modal=document.createElement('div');
+      modal.id='avisoConvidadosDisponibilidade';
+      modal.style.cssText='position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;';
+      const caixa=document.createElement('section');
+      caixa.style.cssText='width:min(100%,480px);background:#fff;color:#222;border-radius:16px;padding:24px;font-family:inherit;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);';
+      const titulo=document.createElement('h2');
+      titulo.textContent='CONVIDADOS';
+      titulo.style.cssText='margin:0 0 16px;font-size:1.35rem;';
+      const mensagem=document.createElement('p');
+      mensagem.textContent='A lista de convidados estará disponível a partir do dia 14 de Dezembro.';
+      mensagem.style.cssText='font-size:1rem;line-height:1.6;margin:0 0 22px;';
+      const fechar=document.createElement('button');
+      fechar.type='button';fechar.textContent='Fechar';
+      fechar.style.cssText='border:0;border-radius:8px;padding:10px 24px;background:#087f4b;color:#fff;font-weight:600;cursor:pointer;';
+      fechar.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      caixa.append(titulo,mensagem,fechar);modal.append(caixa);document.body.append(modal);
+    }
     function prepararLinks(){
       ['navForm','cardForm'].forEach(id=>{
         const el=document.getElementById(id);
@@ -166,7 +185,7 @@
       if(!el)return;
       e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
       if(Date.now()<disponivelEm){
-        alert('A lista de convidados estará disponível a partir do dia 14 de Dezembro.');
+        mostrarAvisoConvidados();
       }else{
         abrirLista();
       }
