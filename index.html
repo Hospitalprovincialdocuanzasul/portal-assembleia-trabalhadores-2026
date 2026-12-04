@@ -20,79 +20,81 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 .countdown-item strong{display:block;font-size:clamp(25px,5vw,36px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
 .countdown-item span{display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#e5f2eb}
 .countdown-caption{margin:0 auto 4px!important;font-size:12px!important;color:#e5f2eb!important}
-
-
-/* Programa oficial com identidade institucional e ambiente de Natal */
-.programa-natal{border-top:5px solid var(--green);background:linear-gradient(180deg,#fffdf8 0%,#fff 35%);overflow:hidden}
-.programa-cabecalho{text-align:center;padding:8px 0 18px;border-bottom:1px solid #eadfca;margin-bottom:10px}
-.programa-selo{display:inline-block;background:#eaf4ec;color:#087044;border:1px solid #cfe2d3;border-radius:22px;padding:6px 13px;font-size:11px;font-weight:bold;letter-spacing:.5px}
-.programa-cabecalho h2{margin:13px 0 4px;color:#087044;font-size:clamp(22px,4vw,31px)}
-.programa-subtitulo{margin:0 auto 14px!important;color:#a02b2b!important;font-weight:bold}
-.programa-dados{display:grid;gap:5px;font-size:13px;color:#455d50}
-.programa-linha{display:grid;grid-template-columns:145px 1fr;gap:14px;padding:15px 5px;border-bottom:1px solid #eee7d9}
-.programa-linha time,.programa-hora{font-weight:bold;color:#087044;font-variant-numeric:tabular-nums}
-.programa-linha span{font-size:13px;color:#66766c}
-.programa-bloco{margin:17px 0;padding:18px;border-radius:13px;background:#f0f7f0;border-left:5px solid #087044}
-.programa-bloco h3{margin:0 0 10px;color:#087044;font-size:16px}
-.programa-bloco ul{margin:0;padding-left:20px}
-.programa-bloco li{margin:8px 0;color:#314d3c}
-.programa-votacao{background:#fff5df;border-left:3px solid #c6a45b;padding:8px 10px;border-radius:5px;font-weight:bold;color:#805b12!important}
-.programa-encerramento{background:#fff5f2;border-left-color:#b52b35}
-.programa-encerramento h3{color:#a02b2b}
-.programa-rodape{text-align:center;margin-top:20px;padding:14px;border-top:1px dashed #d7c69b;color:#7b5b26;font-size:12px;font-style:italic}
-@media(max-width:520px){.programa-linha{grid-template-columns:1fr;gap:4px}.programa-linha time{font-size:13px}.programa-bloco{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
-<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="countdown" aria-label="Contagem regressiva para o início da Assembleia, às 08h30 de 18 de Dezembro de 2026">
+<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="countdown" aria-label="Contagem regressiva para 18 de Dezembro de 2026">
 <div class="countdown-item"><strong id="cdDays">--</strong><span>Dias</span></div>
 <div class="countdown-item"><strong id="cdHours">--</strong><span>Horas</span></div>
 <div class="countdown-item"><strong id="cdMinutes">--</strong><span>Minutos</span></div>
 <div class="countdown-item"><strong id="cdSeconds">--</strong><span>Segundos</span></div>
 </div><p class="countdown-caption" id="cdMessage">A contagem regressiva para a Assembleia</p>
-<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking<<section class="panel programa-natal" id="programa">
-  <div class="programa-cabecalho">
-    <span class="programa-selo">🎄 Assembleia de Trabalhadores · 2026</span>
-    <h2>PROPOSTA DO PROGRAMA</h2>
-    <p class="programa-subtitulo">Assembleia de Trabalhadores — em alusão ao fim do ano de 2026</p>
-    <div class="programa-dados">
-      <span><b>Data:</b> 18 de Dezembro de 2026</span>
-      <span><b>Local:</b> Sala de Reunião da Unidade Hospitalar</span>
-      <span><b>Instituição:</b> Hospital Provincial do Cuanza Sul 17 de Setembro</span>
-    </div>
-  </div>
-  <div class="programa-linha"><time>08h30–09h30</time><div><b>Concentração dos trabalhadores</b></div></div>
-  <div class="programa-linha"><time>09h30–10h00</time><div><b>Entrada dos membros do Conselho de Direcção do Hospital e convidados</b></div></div>
-  <div class="programa-bloco">
-    <div class="programa-hora">10h00</div><h3>SESSÃO DE ABERTURA</h3>
-    <ul>
-      <li>Hino da República (Angola Avante), seguido de 1 minuto de silêncio;</li>
-      <li>Apresentação da Mesa de Presidium — Mestre de Sala (Comunicação e Imagem);</li>
-      <li>Discurso de abertura a ser proferido pelo Exmo. Sr. Director-Geral;</li>
-      <li>Momento cultural — Grupo Coral;</li>
-      <li class="programa-votacao">🏅 Votação do Melhor Funcionário do Ano;</li>
-      <li>Entrega dos certificados aos funcionários do ano e aos trabalhadores reformados.</li>
-    </ul>
-  </div>
-  <div class="programa-linha"><time>11h00–12h00</time><div><b>Apresentação do Relatório Anual de 2026</b><br><span>Chefe de Admissão e Estatística</span></div></div>
-  <div class="programa-linha"><time>12h00–12h30</time><div><b>Apresentação do Relatório do Balanço do Fundo Social</b><br><span>Sr. Mário Campos</span></div></div>
-  <div class="programa-linha"><time>12h30–12h40</time><div><b>Momento cultural — Música</b></div></div>
-  <div class="programa-linha"><time>12h40–13h40</time><div><b>Auscultação dos trabalhadores</b></div></div>
-  <div class="programa-linha"><time>Após a auscultação</time><div><b>Momento cultural — Poesia</b></div></div>
-  <div class="programa-bloco programa-encerramento">
-    <div class="programa-hora">13h40–14h00</div><h3>SESSÃO DE ENCERRAMENTO</h3>
-    <ul>
-      <li>Palavras de encerramento pelo Exmo. Sr. Director do Gabinete Provincial de Saúde ou seu representante;</li>
-      <li>Fotografia de família;</li>
-      <li>Almoço de confraternização.</li>
-    </ul>
-  </div>
-  <div class="programa-rodape">Hospital Provincial 17 de Setembro, em Sumbe, aos 01 de Dezembro de 2026.</div>
-</section>
-get="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>Fotografias da Assembleia</small></a></div>
+<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
+<section class="wrap"><h2 class="section-title">Explore a plataforma</h2><p class="section-sub">Todas as informações da Assembleia num único espaço. Escolha uma das áreas abaixo para continuar.</p><div class="cards"><div class="card" onclick="go('mensagem')"><div class="ico">✉</div><b>Ler mensagem</b><small>Mensagem de abertura da Direcção</small></div><div class="card" onclick="go('programa')"><div class="ico">▦</div><b>Ver programa</b><small>Horários, temas e intervenções</small></div><div class="card" onclick="go('networking')"><div class="ico">♧</div><b>Networking</b><small>Partilhe mensagens com todos</small></div><a class="card external-card" id="cardForm" href="#" target="_blank" rel="noopener"><div class="ico">✓</div><b>Avaliar actividade</b><small>Preencha o formulário online</small></a><a class="card external-card" id="cardDrive" href="#" target="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>Fotografias da Assembleia</small></a></div>
 <section class="panel" id="mensagem"><h2>Mensagem de boas-vindas</h2><p>Caros trabalhadores,</p><p>É com satisfação que vos convidamos a participar na Assembleia de Trabalhadores do Hospital Provincial do Cuanza Sul 17 de Setembro, a realizar-se no dia 18 de Dezembro de 2026.</p><p>Este encontro constitui uma oportunidade para promover o diálogo, a partilha de experiências, a reflexão sobre os desafios institucionais e o reforço do compromisso de todos com a prestação de cuidados de saúde de qualidade.</p><p>Contamos com a participação activa de cada trabalhador.</p><p><strong>A Direcção</strong><br>Hospital Provincial do Cuanza Sul 17 de Setembro</p><div class="notice warning">Texto provisório: substituir pela mensagem oficial aprovada pela Direcção antes da divulgação.</div></section>
-<section class="panel" id="programa"><h2>Programa da Assembleia</h2><p>Consulte os momentos previstos para o encontro.</p><div class="notice warning">O programa definitivo, o local e os horários devem ser confirmados pela organização.</div><div class="schedule"><time>A definir</time><div><b>Recepção e credenciamento</b><br><span class="placeholder">Horário e responsável a confirmar</span></div></div><div class="schedule"><time>A definir</time><div><b>Sessão de abertura</b><br><span class="placeholder">Intervenção institucional</span></div></div><div class="schedule"><time>A definir</time><div><b>Apresentação e debate dos temas</b><br><span class="placeholder">Temas e moderadores a confirmar</span></div></div><div class="schedule"><time>A definir</time><div><b>Conclusões e encerramento</b><br><span class="placeholder">Síntese e encerramento da Assembleia</span></div></div></section>
+<section class="panel programa-natal" id="programa">
+<style>
+.programa-natal{border-top:5px solid var(--green);position:relative;overflow:hidden}
+.programa-natal:before{content:"";position:absolute;right:-35px;top:-38px;width:115px;height:115px;border:14px solid #c62828;border-radius:50%;opacity:.07}
+.programa-natal .programa-cabecalho{text-align:center;padding:5px 0 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.programa-natal .programa-selo{display:inline-block;background:#fff3e7;color:#b3262d;border:1px solid #f0d4b6;border-radius:22px;padding:6px 13px;font-size:12px;font-weight:bold}
+.programa-natal .programa-cabecalho h2{margin:13px 0 5px;color:var(--deep);font-size:clamp(20px,4vw,29px)}
+.programa-natal .programa-subtitulo{margin:0 0 14px;color:var(--muted)}
+.programa-natal .programa-dados{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:var(--deep)}
+.programa-natal .programa-linha{display:grid;grid-template-columns:115px 1fr;gap:12px;padding:13px 4px;border-bottom:1px solid #edf1ed}
+.programa-natal .programa-linha time,.programa-natal .programa-hora{font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums}
+.programa-natal .programa-linha b{color:var(--ink)}
+.programa-natal .programa-linha span{font-size:13px;color:var(--muted)}
+.programa-natal .programa-bloco{margin:16px 0;padding:16px;background:#f2f8f3;border-left:4px solid var(--green);border-radius:10px}
+.programa-natal .programa-bloco h3{margin:2px 0 9px;color:var(--deep);font-size:16px}
+.programa-natal .programa-bloco ul{padding-left:20px;margin:0}
+.programa-natal .programa-bloco li{padding:4px 0;color:var(--ink)}
+.programa-natal .programa-votacao{color:#b3262d}
+.programa-natal .programa-encerramento{background:#fff7ed;border-left-color:#c62828}
+.programa-natal .programa-rodape{text-align:center;color:var(--deep);font-size:13px;margin:20px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.programa-natal .programa-assinatura{text-align:center;margin-top:18px;color:var(--ink)}
+@media(max-width:520px){.programa-natal .programa-linha{grid-template-columns:82px 1fr;gap:9px}.programa-natal .programa-bloco{padding:13px}}
+</style>
+<div class="programa-cabecalho">
+<span class="programa-selo">Assembleia de Trabalhadores · 2026</span>
+<h2>PROPOSTA DO PROGRAMA DA ASSEMBLEIA DE TRABALHADORES</h2>
+<p class="programa-subtitulo">Em alusão ao fim do ano de 2026</p>
+<div class="programa-dados">
+<span><b>Data:</b> 18 de Dezembro de 2026</span>
+<span><b>Local:</b> Sala de Reunião da Unidade Hospitalar</span>
+<span><b>Instituição:</b> Hospital Provincial do Cuanza Sul 17 de Setembro</span>
+</div>
+</div>
+<div class="programa-linha"><time>08h30–09h30</time><div><b>Concentração dos trabalhadores</b></div></div>
+<div class="programa-linha"><time>09h30–10h00</time><div><b>Entrada dos membros do Conselho de Direcção do Hospital e convidados</b></div></div>
+<div class="programa-bloco">
+<div class="programa-hora">10h00</div><h3>SESSÃO DE ABERTURA</h3>
+<ul>
+<li>Hino da República (Angola Avante), seguido de 1 minuto de silêncio;</li>
+<li>Apresentação da Mesa de Presidium — Mestre de Sala (Comunicação e Imagem);</li>
+<li>Discurso de abertura a ser proferido pelo Exmo. Sr. Director-Geral;</li>
+<li>Momento cultural (Grupo Coral);</li>
+<li class="programa-votacao">Votação do Melhor Funcionário do Ano</li>
+<li>Entrega de certificados aos funcionários destacados do ano e reformados.</li>
+</ul>
+</div>
+<div class="programa-linha"><time>11h00–12h00</time><div><b>Apresentação do Relatório Anual de 2026</b><br><span>Chefe de Admissão e Estatística</span></div></div>
+<div class="programa-linha"><time>12h00–12h30</time><div><b>Apresentação do Relatório do Balanço do Fundo Social</b><br><span>Sr. Mário Campos</span></div></div>
+<div class="programa-linha"><time>12h30–12h40</time><div><b>Momento cultural (Música)</b></div></div>
+<div class="programa-linha"><time>12h40–13h40</time><div><b>Auscultação dos trabalhadores</b></div></div>
+<div class="programa-linha"><time></time><div><b>Momento cultural (Poesia)</b></div></div>
+<div class="programa-bloco programa-encerramento">
+<div class="programa-hora">13h40–14h00</div><h3>SESSÃO DE ENCERRAMENTO</h3>
+<ul>
+<li>Exmo. Sr. Director do Gabinete Provincial de Saúde ou seu representante;</li>
+<li>Fotografia de família;</li>
+<li>Almoço de confraternização.</li>
+</ul>
+</div>
+<div class="programa-rodape">FIM DA ACTIVIDADE<br><br>Hospital Provincial 17 de Setembro, em Sumbe, aos 01 de Dezembro de 2026.</div>
+<div class="programa-assinatura"><b>DIRECTOR-GERAL</b><br>Dr. Agostinho D. C. da Silva<br><i>Pneumologista</i></div>
+</section>
 <section class="panel" id="networking"><h2>Networking e partilha</h2><p>Deixe uma mensagem, partilhe uma experiência ou cumprimente os colegas. As publicações ficam visíveis publicamente.</p><div class="notice warning">Não publique números de telefone, dados clínicos, informações de pacientes, palavras-passe ou outros dados pessoais/sensíveis. As publicações são imediatas e não passam por aprovação.</div><form id="postForm"><div><label for="nome">Nome ou identificação pública *</label><input id="nome" maxlength="80" required placeholder="Como pretende aparecer"></div><div><label for="unidade">Serviço / Unidade (opcional)</label><input id="unidade" maxlength="100" placeholder="Ex.: Urgência, Medicina, Pediatria..."></div><div><label for="post">A sua mensagem *</label><textarea id="post" maxlength="1200" required placeholder="Escreva a sua mensagem..."></textarea></div><button class="btn green" id="postSubmit" type="submit">Publicar mensagem</button></form><p class="status" id="feedStatus" aria-live="polite">A preparar o mural…</p><div id="feed" class="feed" aria-live="polite"><p class="empty">Ainda não há publicações.</p></div></section>
 
 
@@ -100,7 +102,7 @@ get="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>F
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
 <script>
 (function(){
- const target=new Date('2026-12-18T08:30:00+01:00').getTime();
+ const target=new Date('2026-12-18T00:00:00+01:00').getTime();
  const fields={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
  const message=document.getElementById('cdMessage');
  function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){Object.values(fields).forEach(el=>el.textContent='00');message.textContent='Chegou o dia da Assembleia de Trabalhadores!';return;}
