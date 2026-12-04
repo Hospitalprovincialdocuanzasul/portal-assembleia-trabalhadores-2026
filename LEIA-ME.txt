@@ -1,0 +1,52 @@
+PORTAL — ASSEMBLEIA DE TRABALHADORES 2026
+Hospital Provincial do Cuanza Sul 17 de Setembro
+
+FICHEIROS
+- index.html: portal responsivo
+- app.js / config.js: lógica e configuração das integrações
+- manifest.webmanifest / sw.js / icons: instalação PWA e cache offline básico
+- supabase-schema.sql: tabelas e políticas iniciais para networking e avaliações
+- logotipo-hospital.jpg: logótipo institucional fornecido
+
+ESTADO DESTA ENTREGA
+A interface e a instalação PWA estão preparadas. Networking partilhado e avaliações só ficam activos depois de configurar o Supabase. O Google Drive só fica ligado depois de inserir o URL do álbum em config.js. Não publicar enquanto os campos oficiais provisórios não forem validados.
+
+PASSO 1 — CRIAR A BASE DE DADOS
+1. Aceda a https://supabase.com e crie um projecto (plano gratuito, sujeito a limites).
+2. Abra SQL Editor e execute todo o conteúdo de supabase-schema.sql.
+3. Em Project Settings > API, copie Project URL e a chave anon/public.
+4. Abra config.js e substitua COLOCAR_URL_DO_PROJECTO_SUPABASE e COLOCAR_CHAVE_ANON_PUBLIC pelos valores copiados.
+5. Nunca use a chave service_role no navegador.
+
+PASSO 2 — GOOGLE DRIVE
+1. Crie uma pasta/álbum no Google Drive.
+2. Configure a partilha como "Qualquer pessoa com o link — leitor" se as fotografias forem públicas.
+3. Copie o link e cole em googleDriveAlbumUrl no config.js.
+4. Crie um Google Form para avaliação e cole o link em googleFormUrl no config.js.
+
+As opções Galeria e Avaliação abrem directamente os respectivos links externos; os formulários e fotos não ficam armazenados no portal.
+
+PASSO 3 — PUBLICAR GRATUITAMENTE
+1. Crie uma conta GitHub e um repositório público para o portal.
+2. Carregue todos os ficheiros desta pasta, mantendo a estrutura.
+3. No repositório, abra Settings > Pages.
+4. Em Build and deployment, escolha Deploy from a branch, seleccione main e / (root), e guarde.
+5. Aguarde a publicação e abra o endereço indicado pelo GitHub Pages.
+6. Teste o portal no telemóvel através do endereço HTTPS.
+
+INSTALAÇÃO NO TELEMÓVEL
+- Android/Chrome: abra o portal e use o menu do navegador > Instalar aplicação ou Adicionar ao ecrã inicial.
+- iPhone/Safari: Partilhar > Adicionar ao ecrã principal.
+A disponibilidade do comando de instalação varia conforme o navegador e o dispositivo.
+
+SEGURANÇA E PRIVACIDADE — IMPORTANTE
+Esta configuração cumpre a escolha de acesso público e publicação imediata. Qualquer pessoa pode publicar e as mensagens ficam públicas. A política inicial não inclui moderação, autenticação, CAPTCHA nem limitação robusta contra spam. Antes de divulgação ampla, recomenda-se acrescentar protecção anti-abuso e um mecanismo para remover conteúdos impróprios. Não recolha dados clínicos, dados de pacientes, números pessoais ou credenciais. A chave anon/public é destinada ao navegador; nunca exponha service_role.
+
+CONTEÚDOS A VALIDAR ANTES DA DIVULGAÇÃO
+- Mensagem oficial da Direcção.
+- Programa, horários e local da Assembleia.
+- URL público do álbum Google Drive.
+- Autorização institucional para publicar o logótipo e fotografias.
+
+NOTA
+O portal pode ser visualizado localmente, mas as funções partilhadas exigem HTTPS, Supabase configurado e políticas SQL aplicadas. O modo offline guarda os ficheiros essenciais; não permite publicar ou enviar avaliações sem ligação à Internet.

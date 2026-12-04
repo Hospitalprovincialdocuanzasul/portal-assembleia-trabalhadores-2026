@@ -1,0 +1,15 @@
+{
+  "name": "Assembleia de Trabalhadores 2026 - HPCS",
+  "short_name": "Assembleia 2026",
+  "description": "Portal da Assembleia de Trabalhadores do Hospital Provincial do Cuanza Sul 17 de Setembro.",
+  "lang": "pt-AO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#087b45",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
