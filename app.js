@@ -120,4 +120,58 @@
     },true);
   })();
 
+  // "Avaliar actividade" passa a "VER CONVIDADOS" e abre a lista a partir de 14/12/2026.
+  (function setupListaConvidados(){
+    const disponivelEm = new Date('2026-12-14T00:00:00+01:00').getTime();
+    // Acrescente os nomes confirmados dentro desta lista, um por linha:
+    const convidadosAssembleia = [
+      // 'Nome completo do convidado',
+    ];
+    function prepararLinks(){
+      ['navForm','cardForm'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(!el)return;
+        el.textContent='VER CONVIDADOS';
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.setAttribute('role','button');
+        el.setAttribute('aria-label','Ver convidados da Assembleia');
+        el.style.cursor='pointer';
+      });
+    }
+    function abrirLista(){
+      let modal=document.getElementById('listaConvidadosAssembleia');
+      if(modal)modal.remove();
+      modal=document.createElement('div');modal.id='listaConvidadosAssembleia';
+      modal.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px;';
+      const box=document.createElement('section');
+      box.style.cssText='width:min(100%,520px);max-height:85vh;overflow:auto;background:#fff;color:#222;border-radius:16px;padding:22px;font-family:inherit;';
+      const heading=document.createElement('h2');heading.textContent='LISTA DE CONVIDADOS';heading.style.cssText='margin:0 0 16px;text-align:center;';
+      const list=document.createElement('ol');list.style.cssText='padding-left:24px;line-height:1.8;';
+      if(convidadosAssembleia.length){
+        convidadosAssembleia.forEach(nome=>{const li=document.createElement('li');li.textContent=nome;list.append(li);});
+      }else{
+        const empty=document.createElement('p');empty.textContent='A lista de convidados será disponibilizada aqui.';empty.style.textAlign='center';box.append(empty);
+      }
+      const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.style.cssText='display:block;margin:18px auto 0;border:0;border-radius:8px;padding:10px 24px;background:#f47b20;color:#fff;font-weight:600;';
+      close.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      box.append(heading);if(convidadosAssembleia.length)box.append(list);box.append(close);modal.append(box);document.body.append(modal);
+    }
+    prepararLinks();
+    // Também reaplica o texto caso algum elemento seja recriado dinamicamente.
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('#navForm,#cardForm');
+      if(!el)return;
+      e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      if(Date.now()<disponivelEm){
+        alert('A lista de convidados estará disponível a partir do dia 14 de Dezembro.');
+      }else{
+        abrirLista();
+      }
+    },true);
+    window.addEventListener('DOMContentLoaded',prepararLinks);
+  })();
+
 })();
