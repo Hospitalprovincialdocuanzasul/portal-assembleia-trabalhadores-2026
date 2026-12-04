@@ -86,4 +86,38 @@
       }
     },true);
   })();
+
+  // Aba "VER GALERIA": o álbum abre a partir de 19 de Dezembro, às 14h (Angola).
+  (function setupGaleriaAssembleia(){
+    const liberarEm = new Date('2026-12-19T14:00:00+01:00');
+    function albumLiberado(){ return Date.now() >= liberarEm.getTime(); }
+    function mostrarAviso(){
+      let modal=document.getElementById('galeriaAssembleiaAviso');
+      if(!modal){
+        modal=document.createElement('div');modal.id='galeriaAssembleiaAviso';
+        modal.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;';
+        const caixa=document.createElement('section');
+        caixa.style.cssText='width:min(100%,480px);background:#fff;color:#222;border-radius:16px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:inherit;text-align:center;';
+        const h=document.createElement('h2');h.textContent='VER GALERIA';h.style.cssText='margin:0 0 14px;font-size:1.25rem;';
+        const p=document.createElement('p');p.textContent='ALBUM DA ASSEMBLEIA AINDA INDISPONÍVEL; brevemente disponível 😇.';p.style.cssText='font-size:1rem;line-height:1.6;margin:0 0 22px;';
+        const fechar=document.createElement('button');fechar.type='button';fechar.textContent='Fechar';fechar.style.cssText='border:0;border-radius:8px;padding:10px 22px;background:#f47b20;color:#fff;font-weight:600;cursor:pointer;';
+        fechar.addEventListener('click',()=>modal.remove());
+        modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+        caixa.append(h,p,fechar);modal.append(caixa);document.body.append(modal);
+      }
+    }
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button,[role="button"],.card,.nav-item');
+      if(!el)return;
+      const id=(el.id||'').toLowerCase();
+      const texto=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('pt-PT');
+      const galeria=id==='navdrive'||id==='carddrive'||texto.includes('VER GALERIA')||texto.includes('GALERIA');
+      if(galeria&&!albumLiberado()){
+        e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+        mostrarAviso();
+      }
+      // Após 19/12/2026 às 14:00 (hora de Angola), o link configurado funciona normalmente.
+    },true);
+  })();
+
 })();
