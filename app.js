@@ -3,8 +3,8 @@
   const configured=cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.startsWith('COLOCAR_')&&!cfg.supabaseAnonKey.startsWith('COLOCAR_');
   const db=(configured&&window.supabase)?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
   const feed=document.getElementById('feed'),feedStatus=document.getElementById('feedStatus');
-  let postsTable='networking_posts', postsSchema='modern', selectedPhoto=null;
-  const escDate=v=>{try{return new Date(v).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'})}catch(_){return ''}};
+  let postsTable='networking_posts',postsSchema='modern',selectedPhoto=null;
+  const escDate=v=>{try{return new Date(v).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'});}catch(_){return '';}};
   window.go=function(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id!=='inicio'){const p=document.getElementById(id);if(p)p.classList.add('show');document.querySelector('.wrap').scrollIntoView({behavior:'smooth'});}else document.querySelector('.hero').scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelector('nav').classList.remove('open');};
   window.openNetworking=function(){const m=document.getElementById('networkingModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');loadPosts();};
   window.closeNetworking=function(){const m=document.getElementById('networkingModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');};
@@ -12,47 +12,78 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNetworking();});
   function safeEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
   async function findPostsTable(){
-    // Select a table only when its complete column layout matches the portal.
     const candidates=[
       {table:'networking_posts',schema:'modern',columns:'id,author_name,title,content,photo_url,created_at'},
       {table:'network_posts',schema:'legacy',columns:'id,name,unit,message,created_at'}
     ];
-    for(const c of candidates){
-      const {error}=await db.from(c.table).select(c.columns).limit(1);
-      if(!error){postsTable=c.table;postsSchema=c.schema;return true;}
-    }
+    for(const c of candidates){const {error}=await db.from(c.table).select(c.columns).limit(1);if(!error){postsTable=c.table;postsSchema=c.schema;return true;}}
     return false;
   }
   function buildPost(p){
-    const author=p.name||p.author_name||'Participante';
-    const unit=p.unit||p.title||'';
-    const message=p.message||p.content||'';
-    const d=safeEl('article','post'),h=safeEl('div','post-head',author+(unit?' · '+unit:'')),dt=safeEl('span','post-date',' · '+escDate(p.created_at));h.append(dt);d.append(h);
-    d.append(safeEl('p','post-body',message));
-    if(p.photo_url){const img=safeEl('img','post-photo');img.src=p.photo_url;img.alt='Fotografia partilhada por '+author;img.loading='lazy';d.append(img);
-      const actions=safeEl('div','post-actions'),view=safeEl('a','', 'Ver fotografia');view.href=p.photo_url;view.target='_blank';view.rel='noopener';
-      const down=safeEl('button','','Descarregar fotografia');down.type='button';down.addEventListener('click',()=>downloadPhoto(p.photo_url));actions.append(view,down);d.append(actions);}
+    const author=p.name||p.author_name||'Participante',unit=p.unit||p.title||'',message=p.message||p.content||'';
+    const d=safeEl('article','post'),h=safeEl('div','post-head',author+(unit?' · '+unit:'')),dt=safeEl('span','post-date',' · '+escDate(p.created_at));h.append(dt);d.append(h);d.append(safeEl('p','post-body',message));
+    if(p.photo_url){const img=safeEl('img','post-photo');img.src=p.photo_url;img.alt='Fotografia partilhada por '+author;img.loading='lazy';d.append(img);const actions=safeEl('div','post-actions'),view=safeEl('a','','Ver fotografia');view.href=p.photo_url;view.target='_blank';view.rel='noopener';const down=safeEl('button','','Descarregar fotografia');down.type='button';down.addEventListener('click',()=>downloadPhoto(p.photo_url));actions.append(view,down);d.append(actions);}
     const comments=safeEl('div','comments'),title=safeEl('b','','Comentários'),list=safeEl('div','comments-list');comments.append(title,list);
     const form=safeEl('form','comment-form'),name=safeEl('input');name.placeholder='O seu nome';name.maxLength=80;name.required=true;name.setAttribute('aria-label','Nome para comentário');
-    const input=safeEl('input');input.placeholder='Escreva um comentário…';input.maxLength=500;input.required=true;input.setAttribute('aria-label','Comentário');
-    const send=safeEl('button','','Comentar');send.type='submit';form.append(name,input,send);form.addEventListener('submit',async e=>{e.preventDefault();if(!db){alert('O mural ainda não está ligado ao Supabase.');return;}send.disabled=true;const {error}=await db.from('networking_comments').insert({post_id:String(p.id),name:name.value.trim(),comment:input.value.trim()});send.disabled=false;if(error){console.error(error);alert('Não foi possível guardar o comentário. Confirme a configuração SQL.');return;}input.value='';await loadComments(p.id,list);});
+    const input=safeEl('input');input.placeholder='Escreva um comentário…';input.maxLength=500;input.required=true;input.setAttribute('aria-label','Comentário');const send=safeEl('button','','Comentar');send.type='submit';form.append(name,input,send);
+    form.addEventListener('submit',async e=>{e.preventDefault();if(!db){alert('O mural ainda não está ligado ao Supabase.');return;}send.disabled=true;const {error}=await db.from('networking_comments').insert({post_id:String(p.id),name:name.value.trim(),comment:input.value.trim()});send.disabled=false;if(error){console.error('Erro no comentário:',error);alert('Não foi possível guardar o comentário: '+error.message);return;}input.value='';await loadComments(p.id,list);});
     comments.append(form);d.append(comments);loadComments(p.id,list);return d;
   }
-  async function loadComments(postId,list){if(!db)return;const {data,error}=await db.from('networking_comments').select('name,comment,created_at').eq('post_id',String(postId)).order('created_at',{ascending:true}).limit(50);if(error){list.replaceChildren(safeEl('p','status','Comentários ainda não disponíveis.'));return;}list.replaceChildren();(data||[]).forEach(c=>{const item=safeEl('div','comment');item.append(safeEl('strong','',c.name+': '),document.createTextNode(c.comment));list.append(item);});if(!data||!data.length)list.append(safeEl('p','empty','Ainda sem comentários.')); }
+  async function loadComments(postId,list){if(!db)return;const {data,error}=await db.from('networking_comments').select('name,comment,created_at').eq('post_id',String(postId)).order('created_at',{ascending:true}).limit(50);if(error){list.replaceChildren(safeEl('p','status','Comentários ainda não disponíveis.'));return;}list.replaceChildren();(data||[]).forEach(c=>{const item=safeEl('div','comment');item.append(safeEl('strong','',c.name+': '),document.createTextNode(c.comment));list.append(item);});if(!data||!data.length)list.append(safeEl('p','empty','Ainda sem comentários.'));}
   async function downloadPhoto(url){try{const r=await fetch(url);if(!r.ok)throw new Error('download');const blob=await r.blob(),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='fotografia-assembleia-2026';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(u);}catch(e){window.open(url,'_blank','noopener');}}
-  async function loadPosts(){if(!db){feedStatus.textContent='Configure o Supabase para activar o mural partilhado.';return;}feedStatus.textContent='A carregar publicações…';const ok=await findPostsTable();if(!ok){feedStatus.textContent='Tabela de publicações não encontrada. Verifique o SQL de Networking.';return;}const columns=postsSchema==='modern'?'id,author_name,title,content,photo_url,created_at':'id,name,unit,message,created_at';
-    const {data,error}=await db.from(postsTable).select(columns).order('created_at',{ascending:false}).limit(100);if(error){feedStatus.textContent='Não foi possível carregar o mural. Verifique as políticas da base de dados.';console.error(error);return;}feed.replaceChildren();if(!data.length)feed.append(safeEl('p','empty','Ainda não há publicações. Seja o primeiro a participar.'));else data.forEach(p=>feed.append(buildPost(p)));feedStatus.textContent=data.length+' publicação(ões) recentes.';}
+  async function loadPosts(){if(!db){feedStatus.textContent='Configure o Supabase para activar o mural partilhado.';return;}feedStatus.textContent='A carregar publicações…';const ok=await findPostsTable();if(!ok){feedStatus.textContent='Tabela não encontrada ou colunas incompatíveis. Verifique network_posts / networking_posts e as permissões SELECT.';return;}const columns=postsSchema==='modern'?'id,author_name,title,content,photo_url,created_at':'id,name,unit,message,created_at';const {data,error}=await db.from(postsTable).select(columns).order('created_at',{ascending:false}).limit(100);if(error){feedStatus.textContent='Erro ao carregar: '+error.message;console.error('Erro ao carregar publicações:',error);return;}feed.replaceChildren();if(!data.length)feed.append(safeEl('p','empty','Ainda não há publicações. Seja o primeiro a participar.'));else data.forEach(p=>feed.append(buildPost(p)));feedStatus.textContent=data.length+' publicação(ões) recentes.';}
   const photoInput=document.getElementById('postPhoto'),preview=document.getElementById('photoPreview'),previewImage=document.getElementById('previewImage');
   photoInput.addEventListener('change',()=>{const f=photoInput.files[0];if(!f){selectedPhoto=null;preview.hidden=true;return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('Escolha JPG, PNG ou WebP até 5 MB.');photoInput.value='';selectedPhoto=null;preview.hidden=true;return;}selectedPhoto=f;previewImage.onerror=()=>{previewImage.removeAttribute('src');};previewImage.src=URL.createObjectURL(f);preview.hidden=false;});
   document.getElementById('removePhoto').addEventListener('click',()=>{photoInput.value='';selectedPhoto=null;preview.hidden=true;previewImage.removeAttribute('src');});
-  document.getElementById('postForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('postSubmit');const item={name:document.getElementById('nome').value.trim(),unit:document.getElementById('unidade').value.trim()||null,message:document.getElementById('post').value.trim(),photo_url:null};if(!item.name||!item.message)return;if(!db){feedStatus.textContent='O mural ainda não está ligado ao Supabase. Configure a base de dados e o armazenamento.';return;}btn.disabled=true;btn.textContent='A publicar…';try{if(selectedPhoto){const ext=selectedPhoto.type==='image/png'?'png':selectedPhoto.type==='image/webp'?'webp':'jpg',filePath=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error:upErr}=await db.storage.from('networking-photos').upload(filePath,selectedPhoto,{contentType:selectedPhoto.type,upsert:false});if(upErr)throw upErr;item.photo_url=db.storage.from('networking-photos').getPublicUrl(filePath).data.publicUrl;}
-    const row=postsSchema==='modern'
-      ?{author_name:item.name,title:item.unit||'Participante',content:item.message,photo_url:item.photo_url}
-      :item;
-    const {error}=await db.from(postsTable).insert(row);if(error)throw error;e.target.reset();selectedPhoto=null;preview.hidden=true;previewImage.removeAttribute('src');await loadPosts();feedStatus.textContent='Publicação partilhada com sucesso.';
-  }catch(error){console.error(error);feedStatus.textContent='Falha ao publicar. Execute o SQL de Networking e confirme o Storage.';}finally{btn.disabled=false;btn.textContent='Publicar';}});
+  document.getElementById('postForm').addEventListener('submit',async e=>{
+    e.preventDefault();const btn=document.getElementById('postSubmit');const item={name:document.getElementById('nome').value.trim(),unit:document.getElementById('unidade').value.trim()||null,message:document.getElementById('post').value.trim(),photo_url:null};
+    if(!item.name||!item.message)return;if(!db){feedStatus.textContent='O mural ainda não está ligado ao Supabase. Configure a base de dados e o armazenamento.';return;}
+    btn.disabled=true;btn.textContent='A publicar…';
+    try{
+      if(selectedPhoto){const ext=selectedPhoto.type==='image/png'?'png':selectedPhoto.type==='image/webp'?'webp':'jpg',filePath=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error:upErr}=await db.storage.from('networking-photos').upload(filePath,selectedPhoto,{contentType:selectedPhoto.type,upsert:false});if(upErr)throw upErr;item.photo_url=db.storage.from('networking-photos').getPublicUrl(filePath).data.publicUrl;}
+      const row=postsSchema==='modern'?{author_name:item.name,title:item.unit||'Participante',content:item.message,photo_url:item.photo_url}:{name:item.name,unit:item.unit,message:item.message};
+      const {error}=await db.from(postsTable).insert(row);if(error)throw error;e.target.reset();selectedPhoto=null;preview.hidden=true;previewImage.removeAttribute('src');await loadPosts();feedStatus.textContent='Publicação partilhada com sucesso.';
+    }catch(error){console.error('Erro ao publicar:',error);feedStatus.textContent='Erro ao publicar: '+(error.message||JSON.stringify(error));}
+    finally{btn.disabled=false;btn.textContent='Publicar';}
+  });
   function setExternalLink(id,url){const el=document.getElementById(id);if(!el)return;if(url){el.href=url;el.setAttribute('aria-label',el.textContent.trim()+' — abre numa nova página');}else{el.href='#';el.addEventListener('click',e=>{e.preventDefault();alert('Este link ainda não foi configurado. Abra config.js e coloque o endereço correspondente.');});}}
   setExternalLink('navDrive',cfg.googleDriveAlbumUrl);setExternalLink('cardDrive',cfg.googleDriveAlbumUrl);setExternalLink('navForm',cfg.googleFormUrl);setExternalLink('cardForm',cfg.googleFormUrl);
   let installPrompt=null;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.style.display='inline-block';});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});window.addEventListener('appinstalled',()=>{installBtn.style.display='none';});
   if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA indisponível:',err)));}
+  // Aba "FUNCIONÁRIOS DO ANO": conteúdo dinâmico conforme a data.
+  (function setupFuncionariosAno(){
+    const titulo='FUNCIONÁRIOS DO ANO';
+    function mensagemAtual(){
+      const partes=new Intl.DateTimeFormat('pt-PT',{timeZone:'Africa/Luanda',month:'numeric',day:'numeric'}).formatToParts(new Date());
+      const mes=Number(partes.find(x=>x.type==='month').value);
+      const dia=Number(partes.find(x=>x.type==='day').value);
+      if(mes<12 || (mes===12 && dia<13)) return 'Decorre o período de selecção dos melhores funcionários de cada secção';
+      if(mes===12 && dia<=18) return 'Amanhã, publicaremos os melhores funcionários';
+      return 'Foram selecionados os melhores funcionários';
+    }
+    function abrirAviso(){
+      let modal=document.getElementById('funcionariosAnoAviso');
+      if(!modal){
+        modal=document.createElement('div');modal.id='funcionariosAnoAviso';
+        modal.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;';
+        const caixa=document.createElement('section');
+        caixa.style.cssText='width:min(100%,480px);background:#fff;color:#222;border-radius:16px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:inherit;text-align:center;';
+        const h=document.createElement('h2');h.textContent=titulo;h.style.cssText='margin:0 0 14px;font-size:1.25rem;';
+        const p=document.createElement('p');p.id='funcionariosAnoMensagem';p.style.cssText='font-size:1rem;line-height:1.6;margin:0 0 22px;';
+        const fechar=document.createElement('button');fechar.type='button';fechar.textContent='Fechar';fechar.style.cssText='border:0;border-radius:8px;padding:10px 22px;background:#f47b20;color:#fff;font-weight:600;cursor:pointer;';
+        fechar.addEventListener('click',()=>modal.remove());
+        modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+        caixa.append(h,p,fechar);modal.append(caixa);document.body.append(modal);
+      }
+      document.getElementById('funcionariosAnoMensagem').textContent=mensagemAtual();
+    }
+    document.addEventListener('click',function(e){
+      const clicavel=e.target.closest('button,a,[role="button"],.card,.nav-item');
+      if(!clicavel)return;
+      const texto=(clicavel.innerText||clicavel.textContent||'').replace(/\\s+/g,' ').trim().toLocaleUpperCase('pt-PT');
+      if(texto.includes(titulo)){
+        e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();abrirAviso();
+      }
+    },true);
+  })();
 })();
