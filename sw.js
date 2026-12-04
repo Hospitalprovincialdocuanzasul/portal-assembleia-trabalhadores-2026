@@ -1,4 +1,4 @@
-const CACHE='assembleia-hpcs-2026-v2';
+const CACHE='assembleia-hpcs-2026-v3-networking';
 const CORE=['./','./index.html','./config.js','./app.js','./manifest.webmanifest','./logotipo-hospital.jpg','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

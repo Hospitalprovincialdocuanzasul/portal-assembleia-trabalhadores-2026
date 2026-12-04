@@ -20,6 +20,32 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 .countdown-item strong{display:block;font-size:clamp(25px,5vw,36px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
 .countdown-item span{display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#e5f2eb}
 .countdown-caption{margin:0 auto 4px!important;font-size:12px!important;color:#e5f2eb!important}
+
+/* Networking: janela própria e mural responsivo */
+.networking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#092d22d9;padding:clamp(8px,2vw,24px);overflow:auto}
+.networking-modal.open{display:flex;align-items:center;justify-content:center}
+.networking-window{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 80px #001b1270}
+.networking-modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:22px 25px;background:linear-gradient(120deg,#075b38,#087d88);color:white}
+.networking-modal-head h2{margin:4px 0;font-size:clamp(20px,4vw,28px);color:white}
+.networking-modal-head p{margin:0;color:#e4f3ec;font-size:13px}
+.networking-kicker{font-size:10px;letter-spacing:1.5px;color:#d9eee1;font-weight:bold}
+.networking-close{border:1px solid #ffffff77;background:#ffffff20;color:white;width:42px;height:42px;border-radius:50%;font-size:28px;cursor:pointer;flex-shrink:0}
+.networking-compose{padding:20px 25px;background:#f4f8f4;border-bottom:1px solid var(--line)}
+.networking-compose h3,.networking-feed-head h3{margin:0 0 14px;color:var(--deep)}
+.networking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.networking-compose form{max-width:none;gap:10px}
+.photo-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px dashed #9bbda5;border-radius:10px;padding:11px 14px;cursor:pointer;background:white;color:var(--deep)}
+.photo-picker span{font-size:22px;color:var(--green)}.photo-picker small{color:var(--muted);font-weight:normal}
+.photo-preview{margin:5px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.photo-preview img{max-width:220px;max-height:180px;object-fit:cover;border-radius:10px}.photo-preview button{border:0;background:#fff0f0;color:#a3222b;border-radius:8px;padding:8px;cursor:pointer}
+.networking-feed-head{padding:18px 25px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.networking-feed{padding:16px 25px 25px;display:grid;gap:15px}
+.networking-feed .post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}
+.networking-feed .post-photo{width:100%;max-height:430px;object-fit:contain;background:#f0f3f0;border-radius:10px;margin-top:12px}
+.post-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.post-actions a,.post-actions button{font-size:12px;color:var(--green);background:#edf6ef;border:0;border-radius:20px;padding:8px 12px;text-decoration:none;cursor:pointer}
+.comments{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.comments-list{display:grid;gap:8px;margin:8px 0}.comment{font-size:13px;background:#f5f8f5;border-radius:8px;padding:8px 10px}.comment strong{color:var(--deep)}.comment-form{display:flex;gap:8px;max-width:none}.comment-form input{flex:1;min-width:0}.comment-form button{border:0;background:var(--green);color:white;border-radius:9px;padding:0 13px;cursor:pointer}
+body.modal-open{overflow:hidden}
+@media(max-width:560px){.networking-modal{padding:0}.networking-window{width:100%;height:100%;max-height:none;border-radius:0}.networking-modal-head,.networking-compose{padding:17px}.networking-feed-head,.networking-feed{padding-left:17px;padding-right:17px}.networking-fields{grid-template-columns:1fr}.networking-modal-head h2{font-size:21px}}
 </style>
 </head>
 <body>
@@ -30,7 +56,7 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 <div class="countdown-item"><strong id="cdMinutes">--</strong><span>Minutos</span></div>
 <div class="countdown-item"><strong id="cdSeconds">--</strong><span>Segundos</span></div>
 </div><p class="countdown-caption" id="cdMessage">A contagem regressiva para a Assembleia</p>
-<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Clica para consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
+<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
 <section class="wrap"><h2 class="section-title">Explore a plataforma</h2><p class="section-sub">Todas as informações da Assembleia num único espaço. Escolha uma das áreas abaixo para continuar.</p><div class="cards"><div class="card" onclick="go('mensagem')"><div class="ico">✉</div><b>Ler mensagem</b><small>Mensagem de abertura da Direcção</small></div><div class="card" onclick="go('programa')"><div class="ico">▦</div><b>Ver programa</b><small>Horários, temas e intervenções</small></div><div class="card" onclick="go('networking')"><div class="ico">♧</div><b>Networking</b><small>Partilhe mensagens com todos</small></div><a class="card external-card" id="cardForm" href="#" target="_blank" rel="noopener"><div class="ico">✓</div><b>Avaliar actividade</b><small>Preencha o formulário online</small></a><a class="card external-card" id="cardDrive" href="#" target="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>Fotografias da Assembleia</small></a></div>
 <section class="panel" id="mensagem"><h2>Mensagem de boas-vindas</h2><p>Caros trabalhadores,</p><p>É com satisfação que vos convidamos a participar na Assembleia de Trabalhadores do Hospital Provincial do Cuanza Sul 17 de Setembro, a realizar-se no dia 18 de Dezembro de 2026.</p><p>Este encontro constitui uma oportunidade para promover o diálogo, a partilha de experiências, a reflexão sobre os desafios institucionais e o reforço do compromisso de todos com a prestação de cuidados de saúde de qualidade.</p><p>Contamos com a participação activa de cada trabalhador.</p><p><strong>A Direcção</strong><br>Hospital Provincial do Cuanza Sul 17 de Setembro</p><div class="notice warning">Texto provisório: substituir pela mensagem oficial aprovada pela Direcção antes da divulgação.</div></section>
 <section class="panel programa-natal" id="programa">
@@ -55,6 +81,32 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 .programa-natal .programa-rodape{text-align:center;color:var(--deep);font-size:13px;margin:20px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
 .programa-natal .programa-assinatura{text-align:center;margin-top:18px;color:var(--ink)}
 @media(max-width:520px){.programa-natal .programa-linha{grid-template-columns:82px 1fr;gap:9px}.programa-natal .programa-bloco{padding:13px}}
+
+/* Networking: janela própria e mural responsivo */
+.networking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#092d22d9;padding:clamp(8px,2vw,24px);overflow:auto}
+.networking-modal.open{display:flex;align-items:center;justify-content:center}
+.networking-window{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 80px #001b1270}
+.networking-modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:22px 25px;background:linear-gradient(120deg,#075b38,#087d88);color:white}
+.networking-modal-head h2{margin:4px 0;font-size:clamp(20px,4vw,28px);color:white}
+.networking-modal-head p{margin:0;color:#e4f3ec;font-size:13px}
+.networking-kicker{font-size:10px;letter-spacing:1.5px;color:#d9eee1;font-weight:bold}
+.networking-close{border:1px solid #ffffff77;background:#ffffff20;color:white;width:42px;height:42px;border-radius:50%;font-size:28px;cursor:pointer;flex-shrink:0}
+.networking-compose{padding:20px 25px;background:#f4f8f4;border-bottom:1px solid var(--line)}
+.networking-compose h3,.networking-feed-head h3{margin:0 0 14px;color:var(--deep)}
+.networking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.networking-compose form{max-width:none;gap:10px}
+.photo-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px dashed #9bbda5;border-radius:10px;padding:11px 14px;cursor:pointer;background:white;color:var(--deep)}
+.photo-picker span{font-size:22px;color:var(--green)}.photo-picker small{color:var(--muted);font-weight:normal}
+.photo-preview{margin:5px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.photo-preview img{max-width:220px;max-height:180px;object-fit:cover;border-radius:10px}.photo-preview button{border:0;background:#fff0f0;color:#a3222b;border-radius:8px;padding:8px;cursor:pointer}
+.networking-feed-head{padding:18px 25px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.networking-feed{padding:16px 25px 25px;display:grid;gap:15px}
+.networking-feed .post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}
+.networking-feed .post-photo{width:100%;max-height:430px;object-fit:contain;background:#f0f3f0;border-radius:10px;margin-top:12px}
+.post-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.post-actions a,.post-actions button{font-size:12px;color:var(--green);background:#edf6ef;border:0;border-radius:20px;padding:8px 12px;text-decoration:none;cursor:pointer}
+.comments{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.comments-list{display:grid;gap:8px;margin:8px 0}.comment{font-size:13px;background:#f5f8f5;border-radius:8px;padding:8px 10px}.comment strong{color:var(--deep)}.comment-form{display:flex;gap:8px;max-width:none}.comment-form input{flex:1;min-width:0}.comment-form button{border:0;background:var(--green);color:white;border-radius:9px;padding:0 13px;cursor:pointer}
+body.modal-open{overflow:hidden}
+@media(max-width:560px){.networking-modal{padding:0}.networking-window{width:100%;height:100%;max-height:none;border-radius:0}.networking-modal-head,.networking-compose{padding:17px}.networking-feed-head,.networking-feed{padding-left:17px;padding-right:17px}.networking-fields{grid-template-columns:1fr}.networking-modal-head h2{font-size:21px}}
 </style>
 <div class="programa-cabecalho">
 <span class="programa-selo">Assembleia de Trabalhadores · 2026</span>
@@ -79,7 +131,7 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 <li>Entrega de certificados aos funcionários destacados do ano e reformados.</li>
 </ul>
 </div>
-<div class="programa-linha"><time>11h00–12h00</time><div><b>Apresentação do Relatório Anual de 2026</b><br><span>Chefe de Admissão e Estatística: Eng. Fialho</span></div></div>
+<div class="programa-linha"><time>11h00–12h00</time><div><b>Apresentação do Relatório Anual de 2026</b><br><span>Chefe de Admissão e Estatística</span></div></div>
 <div class="programa-linha"><time>12h00–12h30</time><div><b>Apresentação do Relatório do Balanço do Fundo Social</b><br><span>Sr. Mário Campos</span></div></div>
 <div class="programa-linha"><time>12h30–12h40</time><div><b>Momento cultural (Música)</b></div></div>
 <div class="programa-linha"><time>12h40–13h40</time><div><b>Auscultação dos trabalhadores</b></div></div>
@@ -95,7 +147,33 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 <div class="programa-rodape">FIM DA ACTIVIDADE<br><br>Hospital Provincial 17 de Setembro, em Sumbe, aos 01 de Dezembro de 2026.</div>
 <div class="programa-assinatura"><b>DIRECTOR-GERAL</b><br>Dr. Agostinho D. C. da Silva<br><i>Pneumologista</i></div>
 </section>
-<section class="panel" id="networking"><h2>Networking e partilha</h2><p>Deixe uma mensagem, partilhe uma experiência ou cumprimente os colegas. As publicações ficam visíveis publicamente.</p><div class="notice warning">Não publique números de telefone, dados clínicos, informações de pacientes, palavras-passe ou outros dados pessoais/sensíveis. As publicações são imediatas e não passam por aprovação.</div><form id="postForm"><div><label for="nome">Nome ou identificação pública *</label><input id="nome" maxlength="80" required placeholder="Como pretende aparecer"></div><div><label for="unidade">Serviço / Unidade (opcional)</label><input id="unidade" maxlength="100" placeholder="Ex.: Urgência, Medicina, Pediatria..."></div><div><label for="post">A sua mensagem *</label><textarea id="post" maxlength="1200" required placeholder="Escreva a sua mensagem..."></textarea></div><button class="btn green" id="postSubmit" type="submit">Publicar mensagem</button></form><p class="status" id="feedStatus" aria-live="polite">A preparar o mural…</p><div id="feed" class="feed" aria-live="polite"><p class="empty">Ainda não há publicações.</p></div></section>
+<section class="panel" id="networking">
+<h2>Networking e partilha</h2>
+<p>Partilhe mensagens e fotografias, consulte as publicações dos colegas, comente e descarregue imagens.</p>
+<div class="notice">Nesta fase, não é necessário registo por telefone. Use o seu nome e serviço para participar. Evite publicar fotografias de pacientes ou informações clínicas/pessoais.</div>
+<button class="btn green" type="button" onclick="openNetworking()">Abrir janela de Networking</button>
+<p class="status" id="networkingStatus" aria-live="polite">Mural de partilha da Assembleia.</p>
+</section>
+<div class="networking-modal" id="networkingModal" aria-hidden="true">
+<div class="networking-window" role="dialog" aria-modal="true" aria-labelledby="networkingTitle">
+<div class="networking-modal-head">
+<div><span class="networking-kicker">ASSEMBLEIA 2026</span><h2 id="networkingTitle">Networking dos Trabalhadores</h2><p>Partilha, união e espírito de equipa</p></div>
+<button type="button" class="networking-close" onclick="closeNetworking()" aria-label="Fechar janela">×</button>
+</div>
+<div class="networking-compose">
+<h3>Nova publicação</h3>
+<form id="postForm">
+<div class="networking-fields"><div><label for="nome">Nome *</label><input id="nome" maxlength="80" required placeholder="O seu nome"></div><div><label for="unidade">Serviço / Unidade</label><input id="unidade" maxlength="100" placeholder="Ex.: Cuidados Intensivos"></div></div>
+<label for="post">Mensagem *</label><textarea id="post" maxlength="1200" required placeholder="Partilhe uma mensagem com os colegas…"></textarea>
+<label class="photo-picker" for="postPhoto"><span>＋</span> Adicionar fotografia <small>JPG, PNG ou WebP · até 5 MB</small></label><input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div id="photoPreview" class="photo-preview" hidden><img id="previewImage" alt="Pré-visualização da fotografia selecionada"><button type="button" id="removePhoto">Remover fotografia</button></div>
+<button class="btn green" id="postSubmit" type="submit">Publicar</button>
+</form>
+</div>
+<div class="networking-feed-head"><h3>Mural de publicações</h3><span id="feedStatus" class="status" aria-live="polite">A preparar o mural…</span></div>
+<div id="feed" class="networking-feed" aria-live="polite"><p class="empty">As publicações aparecerão aqui.</p></div>
+</div></div>
+
 
 
 </section></main><footer><strong>Hospital Provincial do Cuanza Sul 17 de Setembro</strong><br>Assembleia de Trabalhadores 2026 · 18 de Dezembro<br><span>Portal institucional de informação e participação</span></footer>
