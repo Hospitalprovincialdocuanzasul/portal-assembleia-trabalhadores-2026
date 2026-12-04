@@ -13,49 +13,42 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 .hero{background:linear-gradient(125deg,#064f39ef,#087d88e8);color:white;padding:58px 20px;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:440px;height:440px;top:-260px;left:-100px}.hero:after{width:550px;height:550px;top:auto;left:auto;bottom:-400px;right:-130px}.hero-inner{max-width:850px;margin:auto;position:relative;z-index:1}.hero-logo{width:108px;height:108px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;box-shadow:0 8px 30px #001e1740}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;color:#d5eee0;margin:16px 0 6px}h1{font-size:clamp(30px,6vw,56px);line-height:1.08;margin:8px 0 14px;letter-spacing:.5px}.hero p{max-width:680px;margin:0 auto;color:#e5f2eb;font-size:16px}.meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0;font-size:13px;color:#e8f5ed}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;border:1px solid #ffffff9c;border-radius:28px;padding:11px 19px;color:white;text-decoration:none;background:#ffffff12;font-weight:bold;font-size:13px;cursor:pointer}.btn.primary{background:#fff;color:var(--deep);border-color:white}.btn.green{background:var(--green);color:white;border-color:var(--green)}.btn:disabled{opacity:.55;cursor:not-allowed}
 .wrap{max-width:1100px;margin:auto;padding:34px 20px}.section-title{text-align:center;margin:0 0 8px;color:var(--deep);font-size:25px}.section-sub{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:650px;font-size:14px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px 14px;text-align:left;cursor:pointer;transition:.2s;box-shadow:0 5px 18px #143c2610}.external-card{display:block;text-decoration:none;color:inherit}.card:hover{transform:translateY(-3px);border-color:#a9cdb5}.ico{width:42px;height:42px;border-radius:12px;background:#e7f3eb;color:var(--green);display:grid;place-items:center;font-size:21px;margin-bottom:13px}.card b{display:block;font-size:14px;color:var(--deep)}.card small{color:var(--muted);font-size:12px}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin:28px 0;box-shadow:var(--shadow)}.panel.show{display:block}.panel h2{color:var(--deep);margin:0 0 8px}.panel p{color:#536a60}.notice{background:#edf6ef;border-left:4px solid var(--green);padding:13px 15px;border-radius:8px;font-size:13px;color:#345b47;margin:12px 0}.warning{background:#fff8e8;border-left-color:#c28a20;color:#674c19}.status{font-size:12px;color:var(--muted);margin:8px 0}.schedule{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}.schedule time{font-weight:bold;color:var(--green)}.placeholder{color:#71847b;font-style:italic}form{display:grid;gap:12px;max-width:650px}label{font-size:13px;font-weight:bold;color:var(--deep)}input,textarea,select{width:100%;padding:12px;border:1px solid #cfddd2;border-radius:9px;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}form button{justify-self:start}.feed{display:grid;gap:12px;margin-top:18px}.post{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdfb}.post-head{font-size:13px;color:var(--deep);font-weight:bold}.post-date{font-size:11px;color:var(--muted);font-weight:normal}.post-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:var(--ink)}.locked{background:#f5f7f5;border:1px dashed #aab9ae;border-radius:14px;padding:25px;text-align:center}.lock{font-size:32px}footer{background:#123e35;color:#d8e9df;text-align:center;padding:26px 20px;font-size:12px}footer strong{color:white}.install{display:none}.empty{color:var(--muted);font-size:13px;padding:12px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:74px;left:0;right:0;background:white;padding:12px;box-shadow:0 8px 15px #0001;justify-content:center}nav.open{display:flex}.nav-toggle{display:block}}@media(max-width:520px){.top{padding:8px 13px}.brand img{width:46px;height:46px}.brand strong{font-size:11px}.brand span{font-size:9px}.hero{padding:42px 16px}.hero-logo{width:88px;height:88px}.wrap{padding:27px 14px}.cards{gap:9px}.card{padding:14px 11px}.panel{padding:17px}.meta{gap:9px}.schedule{grid-template-columns:76px 1fr}.actions .btn{font-size:12px;padding:10px 13px}}
+
+/* Contagem regressiva da Assembleia */
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px auto 8px;max-width:520px}
+.countdown-item{min-width:82px;padding:13px 10px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff18;backdrop-filter:blur(4px)}
+.countdown-item strong{display:block;font-size:clamp(25px,5vw,36px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.countdown-item span{display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#e5f2eb}
+.countdown-caption{margin:0 auto 4px!important;font-size:12px!important;color:#e5f2eb!important}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
-<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
+<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><div class="countdown" aria-label="Contagem regressiva para 18 de Dezembro de 2026">
+<div class="countdown-item"><strong id="cdDays">--</strong><span>Dias</span></div>
+<div class="countdown-item"><strong id="cdHours">--</strong><span>Horas</span></div>
+<div class="countdown-item"><strong id="cdMinutes">--</strong><span>Minutos</span></div>
+<div class="countdown-item"><strong id="cdSeconds">--</strong><span>Segundos</span></div>
+</div><p class="countdown-caption" id="cdMessage">A contagem regressiva para a Assembleia</p><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div>
+<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
 <section class="wrap"><h2 class="section-title">Explore a plataforma</h2><p class="section-sub">Todas as informações da Assembleia num único espaço. Escolha uma das áreas abaixo para continuar.</p><div class="cards"><div class="card" onclick="go('mensagem')"><div class="ico">✉</div><b>Ler mensagem</b><small>Mensagem de abertura da Direcção</small></div><div class="card" onclick="go('programa')"><div class="ico">▦</div><b>Ver programa</b><small>Horários, temas e intervenções</small></div><div class="card" onclick="go('networking')"><div class="ico">♧</div><b>Networking</b><small>Partilhe mensagens com todos</small></div><a class="card external-card" id="cardForm" href="#" target="_blank" rel="noopener"><div class="ico">✓</div><b>Avaliar actividade</b><small>Preencha o formulário online</small></a><a class="card external-card" id="cardDrive" href="#" target="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>Fotografias da Assembleia</small></a></div>
 <section class="panel" id="mensagem"><h2>Mensagem de boas-vindas</h2><p>Caros trabalhadores,</p><p>É com satisfação que vos convidamos a participar na Assembleia de Trabalhadores do Hospital Provincial do Cuanza Sul 17 de Setembro, a realizar-se no dia 18 de Dezembro de 2026.</p><p>Este encontro constitui uma oportunidade para promover o diálogo, a partilha de experiências, a reflexão sobre os desafios institucionais e o reforço do compromisso de todos com a prestação de cuidados de saúde de qualidade.</p><p>Contamos com a participação activa de cada trabalhador.</p><p><strong>A Direcção</strong><br>Hospital Provincial do Cuanza Sul 17 de Setembro</p><div class="notice warning">Texto provisório: substituir pela mensagem oficial aprovada pela Direcção antes da divulgação.</div></section>
-<section class="panel" style="text-align:center;background:#e8f5ee;display:block;"
-  <h2 style="color:#087044">Faltam para a Assembleia!</h2>
-  <div id="contagem" style="font-size:25px;font-weight:bold;color:#087044">
-    A calcular...
-  </div>
-</section>
-
-<script>
-function atualizarContagem() {
-  const data = new Date("2026-12-18T08:00:00+01:00");
-  const agora = new Date();
-  const diferenca = data - agora;
-
-  if (diferenca <= 0) {
-    document.getElementById("contagem").innerHTML =
-      "Chegou o grande dia!";
-    return;
-  }
-
-  const dias = Math.floor(diferenca / 86400000);
-  const horas = Math.floor((diferenca % 86400000) / 3600000);
-  const minutos = Math.floor((diferenca % 3600000) / 60000);
-  const segundos = Math.floor((diferenca % 60000) / 1000);
-
-  document.getElementById("contagem").innerHTML =
-    dias + " dias · " + horas + " h · " +
-    minutos + " min · " + segundos + " s";
-}
-
-atualizarContagem();
-setInterval(atualizarContagem, 1000);
-</script>
 <section class="panel" id="programa"><h2>Programa da Assembleia</h2><p>Consulte os momentos previstos para o encontro.</p><div class="notice warning">O programa definitivo, o local e os horários devem ser confirmados pela organização.</div><div class="schedule"><time>A definir</time><div><b>Recepção e credenciamento</b><br><span class="placeholder">Horário e responsável a confirmar</span></div></div><div class="schedule"><time>A definir</time><div><b>Sessão de abertura</b><br><span class="placeholder">Intervenção institucional</span></div></div><div class="schedule"><time>A definir</time><div><b>Apresentação e debate dos temas</b><br><span class="placeholder">Temas e moderadores a confirmar</span></div></div><div class="schedule"><time>A definir</time><div><b>Conclusões e encerramento</b><br><span class="placeholder">Síntese e encerramento da Assembleia</span></div></div></section>
 <section class="panel" id="networking"><h2>Networking e partilha</h2><p>Deixe uma mensagem, partilhe uma experiência ou cumprimente os colegas. As publicações ficam visíveis publicamente.</p><div class="notice warning">Não publique números de telefone, dados clínicos, informações de pacientes, palavras-passe ou outros dados pessoais/sensíveis. As publicações são imediatas e não passam por aprovação.</div><form id="postForm"><div><label for="nome">Nome ou identificação pública *</label><input id="nome" maxlength="80" required placeholder="Como pretende aparecer"></div><div><label for="unidade">Serviço / Unidade (opcional)</label><input id="unidade" maxlength="100" placeholder="Ex.: Urgência, Medicina, Pediatria..."></div><div><label for="post">A sua mensagem *</label><textarea id="post" maxlength="1200" required placeholder="Escreva a sua mensagem..."></textarea></div><button class="btn green" id="postSubmit" type="submit">Publicar mensagem</button></form><p class="status" id="feedStatus" aria-live="polite">A preparar o mural…</p><div id="feed" class="feed" aria-live="polite"><p class="empty">Ainda não há publicações.</p></div></section>
 
 
 </section></main><footer><strong>Hospital Provincial do Cuanza Sul 17 de Setembro</strong><br>Assembleia de Trabalhadores 2026 · 18 de Dezembro<br><span>Portal institucional de informação e participação</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+<script>
+(function(){
+ const target=new Date('2026-12-18T00:00:00+01:00').getTime();
+ const fields={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
+ const message=document.getElementById('cdMessage');
+ function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){Object.values(fields).forEach(el=>el.textContent='00');message.textContent='Chegou o dia da Assembleia de Trabalhadores!';return;}
+ const d=Math.floor(remaining/86400000),h=Math.floor(remaining%86400000/3600000),m=Math.floor(remaining%3600000/60000),s=Math.floor(remaining%60000/1000);
+ fields.days.textContent=String(d).padStart(2,'0');fields.hours.textContent=String(h).padStart(2,'0');fields.minutes.textContent=String(m).padStart(2,'0');fields.seconds.textContent=String(s).padStart(2,'0');message.textContent='Falta para o dia 18 de Dezembro de 2026';}
+ updateCountdown();setInterval(updateCountdown,1000);
+})();
+</script>
 </body></html>
+
