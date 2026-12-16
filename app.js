@@ -120,32 +120,40 @@
     },true);
   })();
 
-  // "Avaliar actividade" passa a "VER CONVIDADOS" e abre a lista a partir de 14/12/2026.
+  // VER CONVIDADOS — lista pública, organizada por categorias.
   (function setupListaConvidados(){
-    const disponivelEm = new Date('2026-12-14T00:00:00+01:00').getTime();
-    // Acrescente os nomes confirmados dentro desta lista, um por linha:
-    const convidadosAssembleia = [
-      // 'Nome completo do convidado',
+    const gruposConvidados = [
+      {
+        titulo: 'ENTIDADES PROVINCIAIS E MUNICIPAIS',
+        convidados: [
+          { cargo: 'Director do Gabinete Provincial de Saúde do Cuanza Sul', nome: 'Dr. Nelson Camilo' },
+          { cargo: 'Inspector Provincial de Saúde do Cuanza Sul', nome: 'Dr. Adilson Candieiro' },
+          { cargo: 'Administradora Municipal do Sumbe', nome: 'Maria Sumano' }
+        ]
+      },
+      {
+        titulo: 'INSTITUIÇÕES',
+        convidados: [
+          { cargo: 'Director do INEMA Cuanza Sul', nome: 'Convidado institucional' },
+          { cargo: 'Director do Instituto Técnico de Saúde', nome: 'Convidado institucional' }
+        ]
+      },
+      {
+        titulo: 'RESPONSÁVEIS DAS EMPRESAS',
+        empresas: [
+          'MADAST',
+          'FRAPEMA',
+          'TANEST',
+          'HELDNES',
+          'WFA',
+          'LITORAL NORTE',
+          'CAJUNDA',
+          'JUDOLUCY',
+          'SUL GLOBAL'
+        ]
+      }
     ];
-    function mostrarAvisoConvidados(){
-      const modal=document.createElement('div');
-      modal.id='avisoConvidadosDisponibilidade';
-      modal.style.cssText='position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;';
-      const caixa=document.createElement('section');
-      caixa.style.cssText='width:min(100%,480px);background:#fff;color:#222;border-radius:16px;padding:24px;font-family:inherit;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);';
-      const titulo=document.createElement('h2');
-      titulo.textContent='CONVIDADOS';
-      titulo.style.cssText='margin:0 0 16px;font-size:1.35rem;';
-      const mensagem=document.createElement('p');
-      mensagem.textContent='A lista de convidados estará disponível a partir do dia 14 de Dezembro.';
-      mensagem.style.cssText='font-size:1rem;line-height:1.6;margin:0 0 22px;';
-      const fechar=document.createElement('button');
-      fechar.type='button';fechar.textContent='Fechar';
-      fechar.style.cssText='border:0;border-radius:8px;padding:10px 24px;background:#087f4b;color:#fff;font-weight:600;cursor:pointer;';
-      fechar.addEventListener('click',()=>modal.remove());
-      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
-      caixa.append(titulo,mensagem,fechar);modal.append(caixa);document.body.append(modal);
-    }
+
     function prepararLinks(){
       ['navForm','cardForm'].forEach(id=>{
         const el=document.getElementById(id);
@@ -155,42 +163,169 @@
         el.removeAttribute('target');
         el.removeAttribute('rel');
         el.setAttribute('role','button');
-        el.setAttribute('aria-label','Ver convidados da Assembleia');
+        el.setAttribute('aria-label','Ver lista de convidados');
         el.style.cursor='pointer';
       });
     }
+
     function abrirLista(){
-      let modal=document.getElementById('listaConvidadosAssembleia');
-      if(modal)modal.remove();
-      modal=document.createElement('div');modal.id='listaConvidadosAssembleia';
-      modal.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px;';
+      const anterior=document.getElementById('listaConvidadosAssembleia');
+      if(anterior)anterior.remove();
+
+      const modal=document.createElement('div');
+      modal.id='listaConvidadosAssembleia';
+      modal.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(5,35,27,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+
       const box=document.createElement('section');
-      box.style.cssText='width:min(100%,520px);max-height:85vh;overflow:auto;background:#fff;color:#222;border-radius:16px;padding:22px;font-family:inherit;';
-      const heading=document.createElement('h2');heading.textContent='LISTA DE CONVIDADOS';heading.style.cssText='margin:0 0 16px;text-align:center;';
-      const list=document.createElement('ol');list.style.cssText='padding-left:24px;line-height:1.8;';
-      if(convidadosAssembleia.length){
-        convidadosAssembleia.forEach(nome=>{const li=document.createElement('li');li.textContent=nome;list.append(li);});
-      }else{
-        const empty=document.createElement('p');empty.textContent='A lista de convidados será disponibilizada aqui.';empty.style.textAlign='center';box.append(empty);
-      }
-      const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.style.cssText='display:block;margin:18px auto 0;border:0;border-radius:8px;padding:10px 24px;background:#f47b20;color:#fff;font-weight:600;';
-      close.addEventListener('click',()=>modal.remove());
+      box.setAttribute('role','dialog');
+      box.setAttribute('aria-modal','true');
+      box.setAttribute('aria-labelledby','tituloListaConvidados');
+      box.style.cssText='box-sizing:border-box;width:min(100%,560px);max-height:88vh;overflow:auto;background:#fff;color:#23352e;border-radius:20px;padding:22px 18px 18px;box-shadow:0 18px 55px rgba(0,0,0,.28);font-family:inherit;border-top:6px solid #087f4b;';
+
+      const topo=document.createElement('div');
+      topo.style.cssText='text-align:center;margin-bottom:20px;';
+      const selo=document.createElement('div');
+      selo.textContent='✦  ASSEMBLEIA DE TRABALHADORES 2026  ✦';
+      selo.style.cssText='font-size:11px;letter-spacing:1.2px;font-weight:800;color:#c47a25;margin-bottom:8px;';
+      const heading=document.createElement('h2');
+      heading.id='tituloListaConvidados';
+      heading.textContent='LISTA DE CONVIDADOS';
+      heading.style.cssText='margin:0;color:#086b43;font-size:22px;line-height:1.25;font-weight:800;';
+      const subtitulo=document.createElement('p');
+      subtitulo.textContent='Hospital Provincial do Cuanza Sul 17 de Setembro';
+      subtitulo.style.cssText='margin:7px 0 0;color:#718078;font-size:13px;';
+      topo.append(selo,heading,subtitulo);
+      box.append(topo);
+
+      gruposConvidados.forEach((grupo,indice)=>{
+        const bloco=document.createElement('div');
+        bloco.style.cssText='margin:0 0 16px;';
+        const titulo=document.createElement('h3');
+        titulo.textContent=grupo.titulo;
+        titulo.style.cssText='margin:0 0 9px;padding:9px 11px;border-radius:9px;background:#eaf5ef;color:#087348;font-size:12px;letter-spacing:.55px;font-weight:800;';
+        bloco.append(titulo);
+
+        if(grupo.convidados){
+          grupo.convidados.forEach((pessoa,i)=>{
+            const item=document.createElement('div');
+            item.style.cssText='display:flex;gap:10px;align-items:flex-start;padding:10px 9px;border-bottom:1px solid #edf1ee;';
+            const numero=document.createElement('span');
+            numero.textContent=String(i+1).padStart(2,'0');
+            numero.style.cssText='flex:0 0 29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#fff3e5;color:#b66a1c;font-size:11px;font-weight:800;';
+            const texto=document.createElement('div');
+            texto.style.cssText='min-width:0;';
+            const cargo=document.createElement('div');
+            cargo.textContent=pessoa.cargo;
+            cargo.style.cssText='font-size:12px;line-height:1.4;color:#718078;margin-bottom:3px;';
+            const nome=document.createElement('div');
+            nome.textContent=pessoa.nome;
+            nome.style.cssText='font-size:14px;line-height:1.4;color:#253b31;font-weight:750;';
+            texto.append(cargo,nome);
+            item.append(numero,texto);
+            bloco.append(item);
+          });
+        }
+
+        if(grupo.empresas){
+          const grelha=document.createElement('div');
+          grelha.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;';
+          grupo.empresas.forEach((empresa,i)=>{
+            const chip=document.createElement('div');
+            chip.textContent=empresa;
+            chip.style.cssText='box-sizing:border-box;padding:12px 9px;border:1px solid #dcebe2;border-radius:10px;background:linear-gradient(135deg,#f7fbf8,#edf6f0);color:#176344;text-align:center;font-size:12px;font-weight:800;letter-spacing:.25px;';
+            grelha.append(chip);
+          });
+          bloco.append(grelha);
+        }
+        box.append(bloco);
+      });
+
+      const nota=document.createElement('p');
+      nota.textContent='A lista apresenta as entidades e os representantes convidados para a Assembleia.';
+      nota.style.cssText='margin:4px 2px 14px;color:#7b8981;font-size:11px;line-height:1.5;text-align:center;';
+      const fechar=document.createElement('button');
+      fechar.type='button';
+      fechar.textContent='Fechar lista';
+      fechar.style.cssText='display:block;width:100%;border:0;border-radius:11px;padding:13px 18px;background:linear-gradient(135deg,#087f4b,#075b3a);color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;box-shadow:0 5px 14px rgba(8,127,75,.2);';
+      fechar.addEventListener('click',()=>modal.remove());
       modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
-      box.append(heading);if(convidadosAssembleia.length)box.append(list);box.append(close);modal.append(box);document.body.append(modal);
+      box.append(nota,fechar);
+      modal.append(box);
+      document.body.append(modal);
+      fechar.focus();
     }
+
     prepararLinks();
-    // Também reaplica o texto caso algum elemento seja recriado dinamicamente.
     document.addEventListener('click',function(e){
       const el=e.target.closest('#navForm,#cardForm');
       if(!el)return;
-      e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-      if(Date.now()<disponivelEm){
-        mostrarAvisoConvidados();
-      }else{
-        abrirLista();
-      }
+      e.preventDefault();
+      e.stopPropagation();
+      if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      abrirLista();
     },true);
     window.addEventListener('DOMContentLoaded',prepararLinks);
+  })();
+
+  // ASSISTENTE IA — Assembleia de Trabalhadores 2026
+  (function setupAssistenteAssembleia(){
+    if(document.getElementById('assistenteAssembleia'))return;
+    const style=document.createElement('style');
+    style.textContent=`
+      #assistenteAssembleia{position:fixed;right:16px;bottom:18px;z-index:99990;font-family:inherit}
+      #assistenteAssembleia .ai-open{border:0;border-radius:50px;padding:13px 18px;background:#087f4b;color:#fff;font-weight:700;box-shadow:0 5px 20px #0003;cursor:pointer}
+      #assistenteAssembleia .ai-window{display:none;position:fixed;right:12px;bottom:78px;width:min(calc(100vw - 24px),390px);height:min(72vh,570px);background:#fff;color:#222;border-radius:16px;box-shadow:0 12px 40px #0004;overflow:hidden;flex-direction:column;border:1px solid #ddd}
+      #assistenteAssembleia .ai-window.open{display:flex}
+      #assistenteAssembleia .ai-head{background:#087f4b;color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+      #assistenteAssembleia .ai-close{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+      #assistenteAssembleia .ai-messages{flex:1;overflow:auto;padding:12px;background:#f7f8f7}
+      #assistenteAssembleia .ai-msg{padding:10px 12px;margin:8px 0;border-radius:12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}
+      #assistenteAssembleia .ai-user{background:#dff3e8;margin-left:auto}
+      #assistenteAssembleia .ai-bot{background:#fff;border:1px solid #e5e5e5;margin-right:auto}
+      #assistenteAssembleia .ai-form{display:flex;gap:7px;padding:10px;border-top:1px solid #ddd;background:#fff}
+      #assistenteAssembleia .ai-input{min-width:0;flex:1;border:1px solid #ccc;border-radius:10px;padding:11px;font:inherit}
+      #assistenteAssembleia .ai-send{border:0;border-radius:10px;padding:0 14px;background:#f47b20;color:#fff;font-weight:700;cursor:pointer}
+      #assistenteAssembleia .ai-send:disabled{opacity:.55}
+      #assistenteAssembleia .ai-note{font-size:11px;color:#666;padding:0 10px 8px;background:#fff}
+    `;
+    document.head.append(style);
+    const root=document.createElement('div');
+    root.id='assistenteAssembleia';
+    root.innerHTML=`
+      <section class="ai-window" id="aiWindow" aria-label="Assistente virtual" aria-hidden="true">
+        <header class="ai-head"><span>Assistente da Assembleia</span><button class="ai-close" id="aiClose" aria-label="Fechar">×</button></header>
+        <div class="ai-messages" id="aiMessages" aria-live="polite">
+          <div class="ai-msg ai-bot">Olá! Sou o assistente virtual do Portal da Assembleia de Trabalhadores 2026. Posso ajudar com dúvidas sobre o programa, convidados, actividades e funcionamento do portal.</div>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <input class="ai-input" id="aiInput" maxlength="4000" placeholder="Escreva a sua pergunta…" autocomplete="off" required>
+          <button class="ai-send" id="aiSend" type="submit">Enviar</button>
+        </form>
+        <div class="ai-note">As respostas são geradas por IA. Confirme informações oficiais com a organização.</div>
+      </section>
+      <button class="ai-open" id="aiOpen" type="button">🤖 Assistente</button>`;
+    document.body.append(root);
+    const chat=root.querySelector('#aiWindow'),messages=root.querySelector('#aiMessages'),input=root.querySelector('#aiInput'),send=root.querySelector('#aiSend');
+    function openChat(){chat.classList.add('open');chat.setAttribute('aria-hidden','false');input.focus();}
+    function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');}
+    function addMessage(text,who){const b=document.createElement('div');b.className='ai-msg '+(who==='user'?'ai-user':'ai-bot');b.textContent=text;messages.append(b);messages.scrollTop=messages.scrollHeight;}
+    root.querySelector('#aiOpen').addEventListener('click',openChat);
+    root.querySelector('#aiClose').addEventListener('click',closeChat);
+    root.querySelector('#aiForm').addEventListener('submit',async e=>{
+      e.preventDefault();const message=input.value.trim();if(!message)return;
+      addMessage(message,'user');input.value='';send.disabled=true;send.textContent='…';
+      try{
+        if(!db)throw new Error('Portal não configurado com Supabase.');
+        const {data,error}=await db.functions.invoke('rapid-responder',{body:{message}});
+        if(error)throw error;
+        const answer=data&&(data.answer||data.reply||data.response||data.message);
+        if(typeof answer!=='string'||!answer.trim())throw new Error('Resposta não reconhecida.');
+        addMessage(answer.trim(),'bot');
+      }catch(err){
+        console.error('Erro no assistente IA:',err);
+        addMessage('Não consegui responder neste momento. Verifique a função rapid-responder e o segredo GEMINI_API_KEY no Supabase.','bot');
+      }finally{send.disabled=false;send.textContent='Enviar';input.focus();}
+    });
   })();
 
 })();
