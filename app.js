@@ -166,6 +166,37 @@
       });
     }
     renomearAba();
+    // A lista só fica disponível a partir de 18/12/2026, às 10h00 (hora de Angola).
+    const liberarMelhoresEm = new Date('2026-12-18T10:00:00+01:00');
+
+    function mostrarAvisoMelhores(){
+      let modal=document.getElementById('melhoresFuncionariosAviso');
+      if(modal){modal.remove();return;}
+      modal=document.createElement('div');
+      modal.id='melhoresFuncionariosAviso';
+      modal.style.cssText='position:fixed;inset:0;z-index:100004;background:rgba(4,35,25,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;';
+      const caixa=document.createElement('section');
+      caixa.setAttribute('role','alertdialog');
+      caixa.setAttribute('aria-modal','true');
+      caixa.style.cssText='box-sizing:border-box;width:min(100%,430px);background:#fff;color:#23382d;border-radius:17px;padding:25px 20px;text-align:center;box-shadow:0 18px 55px #0005;border-top:6px solid #087f4b;font-family:inherit;';
+      const h=document.createElement('h2');
+      h.textContent='MELHOR FUNCIONÁRIO DO ANO';
+      h.style.cssText='margin:0 0 12px;color:#087348;font-size:19px;font-weight:900;';
+      const p=document.createElement('p');
+      p.textContent='Esta área estará disponível a partir do dia 18 de Dezembro de 2026, às 10h00.';
+      p.style.cssText='font-size:15px;line-height:1.6;margin:0 0 20px;color:#52645a;';
+      const fechar=document.createElement('button');
+      fechar.type='button';
+      fechar.textContent='Entendido';
+      fechar.style.cssText='border:0;border-radius:10px;padding:12px 25px;background:#087f4b;color:#fff;font-size:14px;font-weight:850;cursor:pointer;';
+      fechar.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      caixa.append(h,p,fechar);
+      modal.append(caixa);
+      document.body.append(modal);
+      fechar.focus();
+    }
+
     document.addEventListener('click',function(e){
       const alvo=e.target.closest('button,a,[role="button"],.card,.nav-item');
       if(!alvo)return;
@@ -174,6 +205,10 @@
         e.preventDefault();
         e.stopPropagation();
         if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+        if(Date.now() < liberarMelhoresEm.getTime()){
+          mostrarAvisoMelhores();
+          return;
+        }
         abrirLista();
       }
     },true);
