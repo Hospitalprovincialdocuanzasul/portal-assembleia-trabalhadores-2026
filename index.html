@@ -62,10 +62,20 @@ body.modal-open{overflow:hidden}
 .reformados-fecho{text-align:center;margin:25px 0 4px;color:var(--deep)}
 @media(max-width:650px){.reformados-lista{grid-template-columns:1fr}.reformado-card{padding:12px}.reformado-foto-placeholder{width:82px;height:100px;flex-basis:82px}}
 
+/* Janela exclusiva da homenagem aos Reformados 2026 */
+.reformados-modal{display:none;position:fixed;inset:0;z-index:1200;background:#082f25e8;padding:clamp(8px,2vw,24px);overflow-y:auto}
+.reformados-modal.show{display:flex;align-items:flex-start;justify-content:center}
+.reformados-janela{position:relative;width:min(920px,100%);margin:auto;background:#f8fbf8;border-radius:20px;padding:clamp(17px,3vw,30px);box-shadow:0 24px 80px #001b1270;max-height:none}
+.reformados-topo{display:flex;justify-content:flex-end;margin:-5px -5px 8px}
+.reformados-fechar{border:0;border-radius:50%;width:42px;height:42px;background:#e7f1e9;color:#075b38;font-size:27px;line-height:1;cursor:pointer}
+.reformados-modal .reformados-mensagem{margin-top:18px}
+@media(max-width:560px){.reformados-modal{padding:0}.reformados-janela{width:100%;min-height:100%;border-radius:0;padding:17px}.reformados-topo{margin:0 0 8px}}
+
+
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><button onclick="go('reformados',this)">Reformados 2026</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
+<header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><button onclick="openReformados()">Reformados 2026</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
 <main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="countdown" aria-label="Contagem regressiva para 18 de Dezembro de 2026">
 <div class="countdown-item"><strong id="cdDays">--</strong><span>Dias</span></div>
 <div class="countdown-item"><strong id="cdHours">--</strong><span>Horas</span></div>
@@ -80,7 +90,7 @@ body.modal-open{overflow:hidden}
 <b>Melhor funcionário do Ano</b>
 <small>Reconhecimento dos profissionais mais destacados de cada serviço</small>
 </div>
-<div class="card" id="cardReformados2026" role="button" tabindex="0" onclick="go('reformados')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('reformados');}">
+<div class="card" id="cardReformados2026" role="button" tabindex="0" onclick="openReformados()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReformados();}">
 <div class="ico" style="background:#e8f2ec;color:#075b38">♡</div>
 <b>Reformados 2026</b>
 <small>Homenagem aos profissionais que se aposentaram neste ano</small>
@@ -202,7 +212,7 @@ body.modal-open{overflow:hidden}
 <div id="feed" class="networking-feed" aria-live="polite"><p class="empty">As publicações aparecerão aqui.</p></div>
 </div></div>
 
-<section class="panel" id="reformados">
+<section class="reformados-modal" id="reformados" aria-hidden="true"><div class="reformados-janela"><div class="reformados-topo"><button type="button" class="reformados-fechar" onclick="closeReformados()" aria-label="Fechar homenagem">×</button></div>
   <div style="text-align:center;margin-bottom:18px">
     <span style="display:inline-block;background:#edf6ef;color:#075b38;border:1px solid #d7e8dc;border-radius:22px;padding:6px 14px;font-size:11px;font-weight:bold;letter-spacing:1px">HOMENAGEM INSTITUCIONAL · 2026</span>
     <h2 style="font-size:clamp(23px,4vw,32px);margin:12px 0 5px">REFORMADOS 2026</h2>
@@ -226,10 +236,29 @@ body.modal-open{overflow:hidden}
     <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">06 · Homenageada</span><h3>Isabel Domingos Capolo</h3><p>Auxiliar de Limpeza</p></div></article>
   </div>
   <p class="reformados-fecho">Com estima, respeito e eterna gratidão.<br><strong>Sumbe, 18 de Dezembro de 2026</strong></p>
-</section>
+</div></section>
 
 </section></main><footer><strong>Hospital Provincial do Cuanza Sul 17 de Setembro</strong><br>Assembleia de Trabalhadores 2026 · 18 de Dezembro<br><span>Portal institucional de informação e participação</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+<script>
+function openReformados(){
+  const modal=document.getElementById('reformados');
+  if(!modal)return;
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');
+}
+function closeReformados(){
+  const modal=document.getElementById('reformados');
+  if(!modal)return;
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+}
+document.addEventListener('keydown',function(event){
+  if(event.key==='Escape')closeReformados();
+});
+</script>
 <script>
 (function(){
  const target=new Date('2026-12-18T00:00:00+01:00').getTime();
