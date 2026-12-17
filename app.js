@@ -157,6 +157,41 @@
     }
 
     function normalizar(txt){return (txt||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('pt-PT');}
+
+    // Cria o cartão visível na página inicial, aproveitando o estilo do cartão de convidados.
+    function criarCartaoMelhoresFuncionarios(){
+      if(document.getElementById('cardMelhoresFuncionarios'))return;
+      const referencia=document.getElementById('cardForm');
+      if(!referencia || !referencia.parentElement)return;
+
+      const cartao=referencia.cloneNode(true);
+      cartao.id='cardMelhoresFuncionarios';
+      cartao.removeAttribute('href');
+      cartao.removeAttribute('target');
+      cartao.removeAttribute('rel');
+      cartao.setAttribute('role','button');
+      cartao.setAttribute('tabindex','0');
+      cartao.setAttribute('aria-label','Abrir Melhor funcionário do Ano');
+      cartao.style.cursor='pointer';
+      cartao.innerHTML='';
+
+      const icone=document.createElement('div');
+      icone.textContent='🏆';
+      icone.style.cssText='width:76px;height:76px;border-radius:22px;background:#e8f4eb;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 0 18px;';
+      const tituloCartao=document.createElement('h3');
+      tituloCartao.textContent='Melhor funcionário do Ano';
+      tituloCartao.style.cssText='margin:0 0 10px;color:#075f3d;font-size:20px;font-weight:800;line-height:1.3;';
+      const descricao=document.createElement('p');
+      descricao.textContent='Reconhecimento dos profissionais mais destacados de cada serviço.';
+      descricao.style.cssText='margin:0;color:#68766f;font-size:15px;line-height:1.6;';
+      cartao.append(icone,tituloCartao,descricao);
+
+      referencia.insertAdjacentElement('afterend',cartao);
+      cartao.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirLista();}
+      });
+    }
+
     function renomearAba(){
       document.querySelectorAll('nav button,nav a,.card,.nav-item,[role="button"]').forEach(el=>{
         const t=normalizar(el.innerText||el.textContent);
@@ -167,11 +202,13 @@
       });
     }
     renomearAba();
+    criarCartaoMelhoresFuncionarios();
+    window.addEventListener('load',criarCartaoMelhoresFuncionarios);
     document.addEventListener('click',function(e){
       const alvo=e.target.closest('button,a,[role="button"],.card,.nav-item');
       if(!alvo)return;
       const texto=normalizar(alvo.innerText||alvo.textContent);
-      if(texto.includes('FUNCIONÁRIOS DO ANO')||texto.includes('MELHOR FUNCIONÁRIO DO ANO')){
+      if(alvo.id==='cardMelhoresFuncionarios'||texto.includes('FUNCIONÁRIOS DO ANO')||texto.includes('MELHOR FUNCIONÁRIO DO ANO')){
         e.preventDefault();
         e.stopPropagation();
         if(e.stopImmediatePropagation)e.stopImmediatePropagation();
