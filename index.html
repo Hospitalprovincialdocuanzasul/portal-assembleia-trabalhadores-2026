@@ -21,6 +21,11 @@ header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #1
 .countdown-item span{display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#e5f2eb}
 .countdown-caption{margin:0 auto 4px!important;font-size:12px!important;color:#e5f2eb!important}
 
+.event-status{display:inline-flex;align-items:center;gap:10px;margin:24px auto 8px;padding:14px 22px;border:1px solid #b9e5c9;border-radius:999px;background:linear-gradient(135deg,#ffffff24,#ffffff12);color:#fff;font-size:clamp(15px,2.5vw,19px);font-weight:900;letter-spacing:1.1px;text-transform:uppercase;box-shadow:0 8px 24px #002b1c35}
+.event-status-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#7ff0a8;box-shadow:0 0 0 5px #7ff0a82b}
+.event-status-message{max-width:650px;margin:8px auto 20px!important;color:#e5f2eb!important;font-size:14px!important;line-height:1.65}
+
+
 /* Networking: janela própria e mural responsivo */
 .networking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#092d22d9;padding:clamp(8px,2vw,24px);overflow:auto}
 .networking-modal.open{display:flex;align-items:center;justify-content:center}
@@ -76,12 +81,7 @@ body.modal-open{overflow:hidden}
 </head>
 <body>
 <header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><button onclick="openReformados()">Reformados 2026</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
-<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="countdown" aria-label="Contagem regressiva para 18 de Dezembro de 2026">
-<div class="countdown-item"><strong id="cdDays">--</strong><span>Dias</span></div>
-<div class="countdown-item"><strong id="cdHours">--</strong><span>Horas</span></div>
-<div class="countdown-item"><strong id="cdMinutes">--</strong><span>Minutos</span></div>
-<div class="countdown-item"><strong id="cdSeconds">--</strong><span>Segundos</span></div>
-</div><p class="countdown-caption" id="cdMessage">A contagem regressiva para a Assembleia</p>
+<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="event-status" role="status" aria-live="polite"><span class="event-status-dot" aria-hidden="true"></span><span>ASSEMBLEIA EM CURSO</span></div><p class="event-status-message">Está a decorrer a Assembleia de Trabalhadores 2026. Um momento de união, reconhecimento e valorização de todos os profissionais do Hospital Provincial do Cuanza Sul.</p>
 <div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
 <section class="wrap"><h2 class="section-title">Explore a plataforma</h2><p class="section-sub">Todas as informações da Assembleia num único espaço. Escolha uma das áreas abaixo para continuar.</p><div class="cards"><div class="card" onclick="go('mensagem')"><div class="ico">✉</div><b>Ler mensagem</b><small>Mensagem de abertura da Direcção</small></div><div class="card" onclick="go('programa')"><div class="ico">▦</div><b>Ver programa</b><small>Horários, temas e intervenções</small></div><div class="card" onclick="go('networking')"><div class="ico">♧</div><b>Networking</b><small>Partilhe mensagens com todos</small></div>
 <!-- NOVO CARTÃO: MELHOR FUNCIONÁRIO DO ANO -->
@@ -259,15 +259,5 @@ document.addEventListener('keydown',function(event){
   if(event.key==='Escape')closeReformados();
 });
 </script>
-<script>
-(function(){
- const target=new Date('2026-12-18T00:00:00+01:00').getTime();
- const fields={days:document.getElementById('cdDays'),hours:document.getElementById('cdHours'),minutes:document.getElementById('cdMinutes'),seconds:document.getElementById('cdSeconds')};
- const message=document.getElementById('cdMessage');
- function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){Object.values(fields).forEach(el=>el.textContent='00');message.textContent='Chegou o dia da Assembleia de Trabalhadores!';return;}
- const d=Math.floor(remaining/86400000),h=Math.floor(remaining%86400000/3600000),m=Math.floor(remaining%3600000/60000),s=Math.floor(remaining%60000/1000);
- fields.days.textContent=String(d).padStart(2,'0');fields.hours.textContent=String(h).padStart(2,'0');fields.minutes.textContent=String(m).padStart(2,'0');fields.seconds.textContent=String(s).padStart(2,'0');message.textContent='Falta para o dia 18 de Dezembro de 2026';}
- updateCountdown();setInterval(updateCountdown,1000);
-})();
-</script>
+
 </body></html>
