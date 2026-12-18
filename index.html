@@ -1,265 +1,487 @@
-<!doctype html>
-<html lang="pt">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#087b45"><meta name="description" content="Portal público da Assembleia de Trabalhadores 2026 do Hospital Provincial do Cuanza Sul 17 de Setembro.">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Assembleia de Trabalhadores 2026 | HPCS</title>
-<style>
-:root{--green:#078044;--deep:#075b38;--teal:#087d88;--ink:#173b32;--muted:#60756d;--pale:#edf5ef;--white:#fff;--gold:#c6a45b;--line:#e1ebe3;--shadow:0 8px 28px #143c260c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f8f5;line-height:1.55}button,input,textarea,select{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d0a83d;outline-offset:2px}
-header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #153d2b16}.top{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{width:54px;height:54px;object-fit:contain}.brand strong{display:block;color:var(--green);font-size:14px;letter-spacing:.4px}.brand span{font-size:10px;color:var(--teal);font-weight:bold;letter-spacing:.5px}nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}nav button,nav a,.nav-toggle{border:0;background:transparent;padding:9px 11px;border-radius:22px;color:#4d6259;cursor:pointer;font-size:12px}nav button:hover,nav button.active,nav a:hover{background:var(--green);color:white}.nav-toggle{display:none;font-size:20px}
-.hero{background:linear-gradient(125deg,#064f39ef,#087d88e8);color:white;padding:58px 20px;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:440px;height:440px;top:-260px;left:-100px}.hero:after{width:550px;height:550px;top:auto;left:auto;bottom:-400px;right:-130px}.hero-inner{max-width:850px;margin:auto;position:relative;z-index:1}.hero-logo{width:108px;height:108px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;box-shadow:0 8px 30px #001e1740}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;color:#d5eee0;margin:16px 0 6px}h1{font-size:clamp(30px,6vw,56px);line-height:1.08;margin:8px 0 14px;letter-spacing:.5px}.hero p{max-width:680px;margin:0 auto;color:#e5f2eb;font-size:16px}.meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0;font-size:13px;color:#e8f5ed}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;border:1px solid #ffffff9c;border-radius:28px;padding:11px 19px;color:white;text-decoration:none;background:#ffffff12;font-weight:bold;font-size:13px;cursor:pointer}.btn.primary{background:#fff;color:var(--deep);border-color:white}.btn.green{background:var(--green);color:white;border-color:var(--green)}.btn:disabled{opacity:.55;cursor:not-allowed}
-.wrap{max-width:1100px;margin:auto;padding:34px 20px}.section-title{text-align:center;margin:0 0 8px;color:var(--deep);font-size:25px}.section-sub{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:650px;font-size:14px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px 14px;text-align:left;cursor:pointer;transition:.2s;box-shadow:0 5px 18px #143c2610}.external-card{display:block;text-decoration:none;color:inherit}.card:hover{transform:translateY(-3px);border-color:#a9cdb5}.ico{width:42px;height:42px;border-radius:12px;background:#e7f3eb;color:var(--green);display:grid;place-items:center;font-size:21px;margin-bottom:13px}.card b{display:block;font-size:14px;color:var(--deep)}.card small{color:var(--muted);font-size:12px}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin:28px 0;box-shadow:var(--shadow)}.panel.show{display:block}.panel h2{color:var(--deep);margin:0 0 8px}.panel p{color:#536a60}.notice{background:#edf6ef;border-left:4px solid var(--green);padding:13px 15px;border-radius:8px;font-size:13px;color:#345b47;margin:12px 0}.warning{background:#fff8e8;border-left-color:#c28a20;color:#674c19}.status{font-size:12px;color:var(--muted);margin:8px 0}.schedule{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}.schedule time{font-weight:bold;color:var(--green)}.placeholder{color:#71847b;font-style:italic}form{display:grid;gap:12px;max-width:650px}label{font-size:13px;font-weight:bold;color:var(--deep)}input,textarea,select{width:100%;padding:12px;border:1px solid #cfddd2;border-radius:9px;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}form button{justify-self:start}.feed{display:grid;gap:12px;margin-top:18px}.post{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdfb}.post-head{font-size:13px;color:var(--deep);font-weight:bold}.post-date{font-size:11px;color:var(--muted);font-weight:normal}.post-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:var(--ink)}.locked{background:#f5f7f5;border:1px dashed #aab9ae;border-radius:14px;padding:25px;text-align:center}.lock{font-size:32px}footer{background:#123e35;color:#d8e9df;text-align:center;padding:26px 20px;font-size:12px}footer strong{color:white}.install{display:none}.empty{color:var(--muted);font-size:13px;padding:12px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:74px;left:0;right:0;background:white;padding:12px;box-shadow:0 8px 15px #0001;justify-content:center}nav.open{display:flex}.nav-toggle{display:block}}@media(max-width:520px){.top{padding:8px 13px}.brand img{width:46px;height:46px}.brand strong{font-size:11px}.brand span{font-size:9px}.hero{padding:42px 16px}.hero-logo{width:88px;height:88px}.wrap{padding:27px 14px}.cards{gap:9px}.card{padding:14px 11px}.panel{padding:17px}.meta{gap:9px}.schedule{grid-template-columns:76px 1fr}.actions .btn{font-size:12px;padding:10px 13px}}
+(function(){
+  const cfg=window.PORTAL_CONFIG||{};
+  const configured=cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.startsWith('COLOCAR_')&&!cfg.supabaseAnonKey.startsWith('COLOCAR_');
+  const db=(configured&&window.supabase)?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+  const feed=document.getElementById('feed'),feedStatus=document.getElementById('feedStatus');
+  let postsTable='networking_posts',postsSchema='modern',selectedPhoto=null;
+  const escDate=v=>{try{return new Date(v).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'});}catch(_){return '';}};
+  window.go=function(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id!=='inicio'){const p=document.getElementById(id);if(p)p.classList.add('show');document.querySelector('.wrap').scrollIntoView({behavior:'smooth'});}else document.querySelector('.hero').scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelector('nav').classList.remove('open');};
+  window.openNetworking=function(){const m=document.getElementById('networkingModal');m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');loadPosts();};
+  window.closeNetworking=function(){const m=document.getElementById('networkingModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');};
+  document.getElementById('networkingModal').addEventListener('click',e=>{if(e.target.id==='networkingModal')closeNetworking();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNetworking();});
+  function safeEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  async function findPostsTable(){
+    const candidates=[
+      {table:'networking_posts',schema:'modern',columns:'id,author_name,title,content,photo_url,created_at'},
+      {table:'network_posts',schema:'legacy',columns:'id,name,unit,message,created_at'}
+    ];
+    for(const c of candidates){const {error}=await db.from(c.table).select(c.columns).limit(1);if(!error){postsTable=c.table;postsSchema=c.schema;return true;}}
+    return false;
+  }
+  function buildPost(p){
+    const author=p.name||p.author_name||'Participante',unit=p.unit||p.title||'',message=p.message||p.content||'';
+    const d=safeEl('article','post'),h=safeEl('div','post-head',author+(unit?' · '+unit:'')),dt=safeEl('span','post-date',' · '+escDate(p.created_at));h.append(dt);d.append(h);d.append(safeEl('p','post-body',message));
+    if(p.photo_url){const img=safeEl('img','post-photo');img.src=p.photo_url;img.alt='Fotografia partilhada por '+author;img.loading='lazy';d.append(img);const actions=safeEl('div','post-actions'),view=safeEl('a','','Ver fotografia');view.href=p.photo_url;view.target='_blank';view.rel='noopener';const down=safeEl('button','','Descarregar fotografia');down.type='button';down.addEventListener('click',()=>downloadPhoto(p.photo_url));actions.append(view,down);d.append(actions);}
+    const comments=safeEl('div','comments'),title=safeEl('b','','Comentários'),list=safeEl('div','comments-list');comments.append(title,list);
+    const form=safeEl('form','comment-form'),name=safeEl('input');name.placeholder='O seu nome';name.maxLength=80;name.required=true;name.setAttribute('aria-label','Nome para comentário');
+    const input=safeEl('input');input.placeholder='Escreva um comentário…';input.maxLength=500;input.required=true;input.setAttribute('aria-label','Comentário');const send=safeEl('button','','Comentar');send.type='submit';form.append(name,input,send);
+    form.addEventListener('submit',async e=>{e.preventDefault();if(!db){alert('O mural ainda não está ligado ao Supabase.');return;}send.disabled=true;const {error}=await db.from('networking_comments').insert({post_id:String(p.id),name:name.value.trim(),comment:input.value.trim()});send.disabled=false;if(error){console.error('Erro no comentário:',error);alert('Não foi possível guardar o comentário: '+error.message);return;}input.value='';await loadComments(p.id,list);});
+    comments.append(form);d.append(comments);loadComments(p.id,list);return d;
+  }
+  async function loadComments(postId,list){if(!db)return;const {data,error}=await db.from('networking_comments').select('name,comment,created_at').eq('post_id',String(postId)).order('created_at',{ascending:true}).limit(50);if(error){list.replaceChildren(safeEl('p','status','Comentários ainda não disponíveis.'));return;}list.replaceChildren();(data||[]).forEach(c=>{const item=safeEl('div','comment');item.append(safeEl('strong','',c.name+': '),document.createTextNode(c.comment));list.append(item);});if(!data||!data.length)list.append(safeEl('p','empty','Ainda sem comentários.'));}
+  async function downloadPhoto(url){try{const r=await fetch(url);if(!r.ok)throw new Error('download');const blob=await r.blob(),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='fotografia-assembleia-2026';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(u);}catch(e){window.open(url,'_blank','noopener');}}
+  async function loadPosts(){if(!db){feedStatus.textContent='Configure o Supabase para activar o mural partilhado.';return;}feedStatus.textContent='A carregar publicações…';const ok=await findPostsTable();if(!ok){feedStatus.textContent='Tabela não encontrada ou colunas incompatíveis. Verifique network_posts / networking_posts e as permissões SELECT.';return;}const columns=postsSchema==='modern'?'id,author_name,title,content,photo_url,created_at':'id,name,unit,message,created_at';const {data,error}=await db.from(postsTable).select(columns).order('created_at',{ascending:false}).limit(100);if(error){feedStatus.textContent='Erro ao carregar: '+error.message;console.error('Erro ao carregar publicações:',error);return;}feed.replaceChildren();if(!data.length)feed.append(safeEl('p','empty','Ainda não há publicações. Seja o primeiro a participar.'));else data.forEach(p=>feed.append(buildPost(p)));feedStatus.textContent=data.length+' publicação(ões) recentes.';}
+  const photoInput=document.getElementById('postPhoto'),preview=document.getElementById('photoPreview'),previewImage=document.getElementById('previewImage');
+  photoInput.addEventListener('change',()=>{const f=photoInput.files[0];if(!f){selectedPhoto=null;preview.hidden=true;return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('Escolha JPG, PNG ou WebP até 5 MB.');photoInput.value='';selectedPhoto=null;preview.hidden=true;return;}selectedPhoto=f;previewImage.onerror=()=>{previewImage.removeAttribute('src');};previewImage.src=URL.createObjectURL(f);preview.hidden=false;});
+  document.getElementById('removePhoto').addEventListener('click',()=>{photoInput.value='';selectedPhoto=null;preview.hidden=true;previewImage.removeAttribute('src');});
+  document.getElementById('postForm').addEventListener('submit',async e=>{
+    e.preventDefault();const btn=document.getElementById('postSubmit');const item={name:document.getElementById('nome').value.trim(),unit:document.getElementById('unidade').value.trim()||null,message:document.getElementById('post').value.trim(),photo_url:null};
+    if(!item.name||!item.message)return;if(!db){feedStatus.textContent='O mural ainda não está ligado ao Supabase. Configure a base de dados e o armazenamento.';return;}
+    btn.disabled=true;btn.textContent='A publicar…';
+    try{
+      if(selectedPhoto){const ext=selectedPhoto.type==='image/png'?'png':selectedPhoto.type==='image/webp'?'webp':'jpg',filePath=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;const {error:upErr}=await db.storage.from('networking-photos').upload(filePath,selectedPhoto,{contentType:selectedPhoto.type,upsert:false});if(upErr)throw upErr;item.photo_url=db.storage.from('networking-photos').getPublicUrl(filePath).data.publicUrl;}
+      const row=postsSchema==='modern'?{author_name:item.name,title:item.unit||'Participante',content:item.message,photo_url:item.photo_url}:{name:item.name,unit:item.unit,message:item.message};
+      const {error}=await db.from(postsTable).insert(row);if(error)throw error;e.target.reset();selectedPhoto=null;preview.hidden=true;previewImage.removeAttribute('src');await loadPosts();feedStatus.textContent='Publicação partilhada com sucesso.';
+    }catch(error){console.error('Erro ao publicar:',error);feedStatus.textContent='Erro ao publicar: '+(error.message||JSON.stringify(error));}
+    finally{btn.disabled=false;btn.textContent='Publicar';}
+  });
+  function setExternalLink(id,url){const el=document.getElementById(id);if(!el)return;if(url){el.href=url;el.setAttribute('aria-label',el.textContent.trim()+' — abre numa nova página');}else{el.href='#';el.addEventListener('click',e=>{e.preventDefault();alert('Este link ainda não foi configurado. Abra config.js e coloque o endereço correspondente.');});}}
+  setExternalLink('navDrive',cfg.googleDriveAlbumUrl);setExternalLink('cardDrive',cfg.googleDriveAlbumUrl);setExternalLink('navForm',cfg.googleFormUrl);setExternalLink('cardForm',cfg.googleFormUrl);
+  let installPrompt=null;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.style.display='inline-block';});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});window.addEventListener('appinstalled',()=>{installBtn.style.display='none';});
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA indisponível:',err)));}
+  // ABA "MELHOR FUNCIONÁRIO DO ANO" — homenageados por serviço.
+  (function setupMelhoresFuncionarios(){
+    const tituloAba='MELHOR FUNCIONÁRIO DO ANO';
+    const nomes = [
+      ['Imagiologia','Maria Loa','Funcionária mais destacada do Serviço de Imagiologia.'],
+      ['Hemoterapia','Rosa Gândara','Funcionária mais destacada do Serviço de Hemoterapia.'],
+      ['Estomatologia','Adalberto L.S. Xavier','Funcionário mais destacado do Serviço de Estomatologia.'],
+      ['Fisioterapia','Daniel Capembe','Funcionário mais destacado do Serviço de Fisioterapia.'],
+      ['Tisiologia','Natália Fernandes','Funcionária mais destacada do Serviço de Tisiologia.'],
+      ['UCI','Nelito Daniel','Funcionário mais destacado da Unidade de Cuidados Intensivos (UCI).'],
+      ['Bloco Operatório','José António','Funcionário mais destacado do Bloco Operatório.'],
+      ['Centro de Consultas Externas','Noêmia Lemos','Funcionária mais destacada do Centro de Consultas Externas.'],
+      ['Medicina','Rosalina de Melos','Funcionária mais destacada do Serviço de Medicina.'],
+      ['Ortopedia','Edmilson','Funcionário mais destacado do Serviço de Ortopedia.'],
+      ['Serviço de Aprovisionamento e Armazém','Guilhermina José Bento','Funcionária mais destacada do Serviço de Aprovisionamento e Armazém.'],
+      ['Farmácia','Alfredo Armando','Funcionário mais destacado do Serviço de Farmácia.'],
+      ['Cirurgia','Edma Domingos','Funcionária mais destacada do Serviço de Cirurgia.'],
+      ['Banco de Urgência de Traumatologia','Jeremias Ndjeke','Funcionário mais destacado do Banco de Urgência de Traumatologia.'],
+      ['Recursos Humanos','Elias Alfredo Neto','Funcionário mais destacado do Serviço de Recursos Humanos.'],
+      ['Estatística','Nelson Gouveia','Funcionário mais destacado do Serviço de Estatística.'],
+      ['Serviços Gerais','Quartim Santos Armando','Funcionário mais destacado dos Serviços Gerais.'],
+      ['ATM','Mário Campos','Funcionário mais destacado do ATM.']
+    ];
+    const medicas = ['Joana Matari', 'Dr. ADRIAN', 'Dr. Miguel Chacon'];
 
-/* Contagem regressiva da Assembleia */
-.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px auto 8px;max-width:520px}
-.countdown-item{min-width:82px;padding:13px 10px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff18;backdrop-filter:blur(4px)}
-.countdown-item strong{display:block;font-size:clamp(25px,5vw,36px);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
-.countdown-item span{display:block;margin-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#e5f2eb}
-.countdown-caption{margin:0 auto 4px!important;font-size:12px!important;color:#e5f2eb!important}
+    function abrirLista(){
+      const anterior=document.getElementById('melhoresFuncionariosModal');
+      if(anterior)anterior.remove();
 
-.event-status{display:inline-flex;align-items:center;gap:10px;margin:24px auto 8px;padding:14px 22px;border:1px solid #b9e5c9;border-radius:999px;background:linear-gradient(135deg,#ffffff24,#ffffff12);color:#fff;font-size:clamp(15px,2.5vw,19px);font-weight:900;letter-spacing:1.1px;text-transform:uppercase;box-shadow:0 8px 24px #002b1c35}
-.event-status-dot{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 5px #e5393530;animation:statusPulse 2s ease-in-out infinite}
-@keyframes statusPulse{0%,49.9%{background:#e53935;box-shadow:0 0 0 5px #e5393530,0 0 12px #e5393580}50%,100%{background:#111;box-shadow:0 0 0 5px #11111130,0 0 12px #1118}}
-@media(prefers-reduced-motion:reduce){.event-status-dot{animation:none;background:#e53935}}
-.event-status-message{max-width:650px;margin:8px auto 20px!important;color:#e5f2eb!important;font-size:14px!important;line-height:1.65}
+      const modal=document.createElement('div');
+      modal.id='melhoresFuncionariosModal';
+      modal.style.cssText='position:fixed;inset:0;z-index:100003;background:rgba(4,35,25,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;';
+      const caixa=document.createElement('section');
+      caixa.setAttribute('role','dialog');
+      caixa.setAttribute('aria-modal','true');
+      caixa.setAttribute('aria-labelledby','melhoresFuncionariosTitulo');
+      caixa.style.cssText='box-sizing:border-box;width:min(100%,650px);max-height:92vh;overflow:auto;background:#f8fbf8;color:#23382d;border-radius:20px;padding:20px 16px 17px;box-shadow:0 18px 55px #0005;border-top:7px solid #087f4b;font-family:inherit;';
+
+      const cabecalho=document.createElement('header');
+      cabecalho.style.cssText='text-align:center;padding:4px 4px 17px;';
+      const selo=document.createElement('div');
+      selo.textContent='HOSPITAL PROVINCIAL DO CUANZA SUL 17 DE SETEMBRO';
+      selo.style.cssText='font-size:10px;letter-spacing:1px;color:#a87327;font-weight:900;margin-bottom:9px;';
+      const h=document.createElement('h2');
+      h.id='melhoresFuncionariosTitulo';
+      h.textContent='MELHOR FUNCIONÁRIO DO ANO';
+      h.style.cssText='font-size:21px;line-height:1.25;margin:0;color:#087348;font-weight:900;';
+      const sub=document.createElement('p');
+      sub.textContent='Reconhecimento, mérito e dedicação ao serviço';
+      sub.style.cssText='font-size:12px;color:#718078;margin:7px 0 0;';
+      cabecalho.append(selo,h,sub);
+      caixa.append(cabecalho);
+
+      const grelha=document.createElement('div');
+      grelha.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:9px;';
+      nomes.forEach((pessoa,i)=>{
+        const cartao=document.createElement('article');
+        cartao.style.cssText='position:relative;overflow:hidden;padding:13px 13px 12px 16px;border-radius:12px;background:'+(i%2===0?'#edf6ed':'#fff')+';border:1px solid #dceadd;box-shadow:0 2px 7px rgba(20,75,45,.045);';
+        const faixa=document.createElement('span');
+        faixa.style.cssText='position:absolute;left:0;top:0;bottom:0;width:4px;background:'+(i%2===0?'#0a8550':'#c99a43')+';';
+        const area=document.createElement('div');
+        area.textContent=pessoa[0].toLocaleUpperCase('pt-PT');
+        area.style.cssText='font-size:10px;letter-spacing:.7px;color:#8b6a31;font-weight:900;margin-bottom:6px;';
+        const nome=document.createElement('div');
+        nome.textContent=pessoa[1];
+        nome.style.cssText='font-size:15px;line-height:1.3;color:#174d35;font-weight:850;margin-bottom:5px;';
+        const frase=document.createElement('p');
+        frase.textContent=pessoa[2];
+        frase.style.cssText='font-size:11px;line-height:1.45;color:#63736a;margin:0;';
+        cartao.append(faixa,area,nome,frase);
+        grelha.append(cartao);
+      });
+      caixa.append(grelha);
+
+      const destaque=document.createElement('section');
+      destaque.style.cssText='margin-top:15px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#075f3d,#0b8954);color:#fff;box-shadow:0 5px 15px rgba(7,95,61,.16);';
+      const tituloMedicas=document.createElement('div');
+      tituloMedicas.textContent='✦  MÉDICOS DO ANO  ✦';
+      tituloMedicas.style.cssText='text-align:center;font-size:13px;letter-spacing:1px;font-weight:900;color:#ffe3a7;margin-bottom:10px;';
+      const nomesMedicas=document.createElement('div');
+      nomesMedicas.textContent=medicas.join('  •  ');
+      nomesMedicas.style.cssText='text-align:center;font-size:16px;line-height:1.5;font-weight:850;';
+      const fraseMedicas=document.createElement('p');
+      fraseMedicas.textContent='Distinção atribuída pelo mérito e dedicação à prestação de cuidados de saúde.';
+      fraseMedicas.style.cssText='text-align:center;font-size:11px;line-height:1.45;color:#e5f4eb;margin:7px 0 0;';
+      destaque.append(tituloMedicas,nomesMedicas,fraseMedicas);
+      caixa.append(destaque);
+
+      const nota=document.createElement('p');
+      nota.textContent='A todos os homenageados, o nosso reconhecimento pelo profissionalismo, compromisso e contributo para um hospital cada vez melhor.';
+      nota.style.cssText='font-size:11px;line-height:1.55;text-align:center;color:#69796f;margin:15px 4px 13px;';
+      caixa.append(nota);
+
+      const fechar=document.createElement('button');
+      fechar.type='button';
+      fechar.textContent='Fechar';
+      fechar.style.cssText='display:block;width:100%;border:0;border-radius:11px;padding:13px;background:#087f4b;color:#fff;font-size:14px;font-weight:850;cursor:pointer;';
+      fechar.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      caixa.append(fechar);
+      modal.append(caixa);
+      document.body.append(modal);
+      fechar.focus();
+    }
+
+    function normalizar(txt){return (txt||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('pt-PT');}
+    function renomearAba(){
+      document.querySelectorAll('nav button,nav a,.card,.nav-item,[role="button"]').forEach(el=>{
+        const t=normalizar(el.innerText||el.textContent);
+        if(t.includes('FUNCIONÁRIOS DO ANO')||t.includes('MELHOR FUNCIONÁRIO DO ANO')){
+          if(el.children.length===0)el.textContent='Melhor funcionário do Ano';
+          el.setAttribute('aria-label',tituloAba);
+        }
+      });
+    }
+    renomearAba();
+    // A lista só fica disponível a partir de 18/12/2026, às 10h00 (hora de Angola).
+    const liberarMelhoresEm = new Date('2026-12-18T10:00:00+01:00');
+
+    function mostrarAvisoMelhores(){
+      let modal=document.getElementById('melhoresFuncionariosAviso');
+      if(modal){modal.remove();return;}
+      modal=document.createElement('div');
+      modal.id='melhoresFuncionariosAviso';
+      modal.style.cssText='position:fixed;inset:0;z-index:100004;background:rgba(4,35,25,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;';
+      const caixa=document.createElement('section');
+      caixa.setAttribute('role','alertdialog');
+      caixa.setAttribute('aria-modal','true');
+      caixa.style.cssText='box-sizing:border-box;width:min(100%,430px);background:#fff;color:#23382d;border-radius:17px;padding:25px 20px;text-align:center;box-shadow:0 18px 55px #0005;border-top:6px solid #087f4b;font-family:inherit;';
+      const h=document.createElement('h2');
+      h.textContent='MELHOR FUNCIONÁRIO DO ANO';
+      h.style.cssText='margin:0 0 12px;color:#087348;font-size:19px;font-weight:900;';
+      const p=document.createElement('p');
+      p.textContent='Esta área estará disponível a partir do dia 18 de Dezembro de 2026, às 10h00.';
+      p.style.cssText='font-size:15px;line-height:1.6;margin:0 0 20px;color:#52645a;';
+      const fechar=document.createElement('button');
+      fechar.type='button';
+      fechar.textContent='Entendido';
+      fechar.style.cssText='border:0;border-radius:10px;padding:12px 25px;background:#087f4b;color:#fff;font-size:14px;font-weight:850;cursor:pointer;';
+      fechar.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      caixa.append(h,p,fechar);
+      modal.append(caixa);
+      document.body.append(modal);
+      fechar.focus();
+    }
+
+    document.addEventListener('click',function(e){
+      const alvo=e.target.closest('button,a,[role="button"],.card,.nav-item');
+      if(!alvo)return;
+      const texto=normalizar(alvo.innerText||alvo.textContent);
+      if(texto.includes('FUNCIONÁRIOS DO ANO')||texto.includes('MELHOR FUNCIONÁRIO DO ANO')){
+        e.preventDefault();
+        e.stopPropagation();
+        if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+        if(Date.now() < liberarMelhoresEm.getTime()){
+          mostrarAvisoMelhores();
+          return;
+        }
+        abrirLista();
+      }
+    },true);
+    window.addEventListener('load',renomearAba);
+  })();
+
+  // Aba "VER GALERIA": o álbum abre a partir de 19 de Dezembro, às 14h (Angola).
+  (function setupGaleriaAssembleia(){
+    const liberarEm = new Date('2026-12-19T14:00:00+01:00');
+    function albumLiberado(){ return Date.now() >= liberarEm.getTime(); }
+    function mostrarAviso(){
+      let modal=document.getElementById('galeriaAssembleiaAviso');
+      if(!modal){
+        modal=document.createElement('div');modal.id='galeriaAssembleiaAviso';
+        modal.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;';
+        const caixa=document.createElement('section');
+        caixa.style.cssText='width:min(100%,480px);background:#fff;color:#222;border-radius:16px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:inherit;text-align:center;';
+        const h=document.createElement('h2');h.textContent='VER GALERIA';h.style.cssText='margin:0 0 14px;font-size:1.25rem;';
+        const p=document.createElement('p');p.textContent='ALBUM DA ASSEMBLEIA AINDA INDISPONÍVEL; brevemente disponível 😇.';p.style.cssText='font-size:1rem;line-height:1.6;margin:0 0 22px;';
+        const fechar=document.createElement('button');fechar.type='button';fechar.textContent='Fechar';fechar.style.cssText='border:0;border-radius:8px;padding:10px 22px;background:#f47b20;color:#fff;font-weight:600;cursor:pointer;';
+        fechar.addEventListener('click',()=>modal.remove());
+        modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+        caixa.append(h,p,fechar);modal.append(caixa);document.body.append(modal);
+      }
+    }
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button,[role="button"],.card,.nav-item');
+      if(!el)return;
+      const id=(el.id||'').toLowerCase();
+      const texto=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('pt-PT');
+      const galeria=id==='navdrive'||id==='carddrive'||texto.includes('VER GALERIA')||texto.includes('GALERIA');
+      if(galeria&&!albumLiberado()){
+        e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+        mostrarAviso();
+      }
+      // Após 19/12/2026 às 14:00 (hora de Angola), o link configurado funciona normalmente.
+    },true);
+  })();
+
+  // VER CONVIDADOS — lista pública, organizada por categorias.
+  (function setupListaConvidados(){
+    const gruposConvidados = [
+      {
+        titulo: 'ENTIDADES PROVINCIAIS E MUNICIPAIS',
+        convidados: [
+          { cargo: 'Director do Gabinete Provincial de Saúde do Cuanza Sul', nome: 'Dr. Nelson Camilo' },
+          { cargo: 'Inspector Provincial de Saúde do Cuanza Sul', nome: 'Dr. Adilson Candieiro' },
+          { cargo: 'Administradora Municipal do Sumbe', nome: 'Maria Sumano' }
+        ]
+      },
+      {
+        titulo: 'INSTITUIÇÕES',
+        convidados: [
+          { cargo: 'Director do INEMA Cuanza Sul', nome: 'Convidado institucional' },
+          { cargo: 'Director do Instituto Técnico de Saúde', nome: 'Convidado institucional' }
+        ]
+      },
+      {
+        titulo: 'RESPONSÁVEIS DAS EMPRESAS',
+        empresas: [
+          'MADAST',
+          'FRAPEMA',
+          'TANEST',
+          'HELDNES',
+          'WFA',
+          'LITORAL NORTE',
+          'CAJUNDA',
+          'JUDOLUCY',
+          'SUL GLOBAL'
+        ]
+      }
+    ];
+
+    function prepararLinks(){
+      ['navForm','cardForm'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(!el)return;
+        el.textContent='VER CONVIDADOS';
+        el.removeAttribute('href');
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        el.setAttribute('role','button');
+        el.setAttribute('aria-label','Ver lista de convidados');
+        el.style.cursor='pointer';
+      });
+    }
+
+    function abrirLista(){
+      const anterior=document.getElementById('listaConvidadosAssembleia');
+      if(anterior)anterior.remove();
+
+      const modal=document.createElement('div');
+      modal.id='listaConvidadosAssembleia';
+      modal.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(5,35,27,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+
+      const box=document.createElement('section');
+      box.setAttribute('role','dialog');
+      box.setAttribute('aria-modal','true');
+      box.setAttribute('aria-labelledby','tituloListaConvidados');
+      box.style.cssText='box-sizing:border-box;width:min(100%,560px);max-height:88vh;overflow:auto;background:#fff;color:#23352e;border-radius:20px;padding:22px 18px 18px;box-shadow:0 18px 55px rgba(0,0,0,.28);font-family:inherit;border-top:6px solid #087f4b;';
+
+      const topo=document.createElement('div');
+      topo.style.cssText='text-align:center;margin-bottom:20px;';
+      const selo=document.createElement('div');
+      selo.textContent='✦  ASSEMBLEIA DE TRABALHADORES 2026  ✦';
+      selo.style.cssText='font-size:11px;letter-spacing:1.2px;font-weight:800;color:#c47a25;margin-bottom:8px;';
+      const heading=document.createElement('h2');
+      heading.id='tituloListaConvidados';
+      heading.textContent='LISTA DE CONVIDADOS';
+      heading.style.cssText='margin:0;color:#086b43;font-size:22px;line-height:1.25;font-weight:800;';
+      const subtitulo=document.createElement('p');
+      subtitulo.textContent='Hospital Provincial do Cuanza Sul 17 de Setembro';
+      subtitulo.style.cssText='margin:7px 0 0;color:#718078;font-size:13px;';
+      topo.append(selo,heading,subtitulo);
+      box.append(topo);
+
+      gruposConvidados.forEach((grupo,indice)=>{
+        const bloco=document.createElement('div');
+        bloco.style.cssText='margin:0 0 16px;';
+        const titulo=document.createElement('h3');
+        titulo.textContent=grupo.titulo;
+        titulo.style.cssText='margin:0 0 9px;padding:9px 11px;border-radius:9px;background:#eaf5ef;color:#087348;font-size:12px;letter-spacing:.55px;font-weight:800;';
+        bloco.append(titulo);
+
+        if(grupo.convidados){
+          grupo.convidados.forEach((pessoa,i)=>{
+            const item=document.createElement('div');
+            item.style.cssText='display:flex;gap:10px;align-items:flex-start;padding:10px 9px;border-bottom:1px solid #edf1ee;';
+            const numero=document.createElement('span');
+            numero.textContent=String(i+1).padStart(2,'0');
+            numero.style.cssText='flex:0 0 29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#fff3e5;color:#b66a1c;font-size:11px;font-weight:800;';
+            const texto=document.createElement('div');
+            texto.style.cssText='min-width:0;';
+            const cargo=document.createElement('div');
+            cargo.textContent=pessoa.cargo;
+            cargo.style.cssText='font-size:12px;line-height:1.4;color:#718078;margin-bottom:3px;';
+            const nome=document.createElement('div');
+            nome.textContent=pessoa.nome;
+            nome.style.cssText='font-size:14px;line-height:1.4;color:#253b31;font-weight:750;';
+            texto.append(cargo,nome);
+            item.append(numero,texto);
+            bloco.append(item);
+          });
+        }
+
+        if(grupo.empresas){
+          const grelha=document.createElement('div');
+          grelha.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;';
+          grupo.empresas.forEach((empresa,i)=>{
+            const chip=document.createElement('div');
+            chip.textContent=empresa;
+            chip.style.cssText='box-sizing:border-box;padding:12px 9px;border:1px solid #dcebe2;border-radius:10px;background:linear-gradient(135deg,#f7fbf8,#edf6f0);color:#176344;text-align:center;font-size:12px;font-weight:800;letter-spacing:.25px;';
+            grelha.append(chip);
+          });
+          bloco.append(grelha);
+        }
+        box.append(bloco);
+      });
+
+      const nota=document.createElement('p');
+      nota.textContent='A lista apresenta as entidades e os representantes convidados para a Assembleia.';
+      nota.style.cssText='margin:4px 2px 14px;color:#7b8981;font-size:11px;line-height:1.5;text-align:center;';
+      const fechar=document.createElement('button');
+      fechar.type='button';
+      fechar.textContent='Fechar lista';
+      fechar.style.cssText='display:block;width:100%;border:0;border-radius:11px;padding:13px 18px;background:linear-gradient(135deg,#087f4b,#075b3a);color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;box-shadow:0 5px 14px rgba(8,127,75,.2);';
+      fechar.addEventListener('click',()=>modal.remove());
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      box.append(nota,fechar);
+      modal.append(box);
+      document.body.append(modal);
+      fechar.focus();
+    }
+
+    prepararLinks();
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('#navForm,#cardForm');
+      if(!el)return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      abrirLista();
+    },true);
+    window.addEventListener('DOMContentLoaded',prepararLinks);
+  })();
+
+  // PROGRAMA OFICIAL — versão actualizada para 18 de Dezembro de 2026.
+  (function setupProgramaAtualizado(){
+    const blocosPrograma = [
+      {
+        titulo: 'PROGRAMA DA MANHÃ',
+        icone: '▦',
+        itens: [
+          ['8h30 – 9h30','Concentração e acomodação dos trabalhadores','Protocolo'],
+          ['9h30 – 9h55','Entrada dos membros do Conselho de Direcção do Hospital e convidados','Protocolo'],
+          ['10h00 – 10h40','Sessão de abertura: Hino da República; apresentação da mesa de presidium; discurso de abertura','Mestre de sala; Exmo. Sr. Director Geral, Dr. Agostinho C. da Silva'],
+          ['10h40 – 10h50','Momento cultural','Coral da Instituição'],
+          ['10h50 – 11h00','Homenagem e entrega dos certificados aos reformados',''],
+          ['10h50 – 11h00','Apresentação do relatório anual/2026','Chefe de Admissão e Estatística'],
+          ['11h00 – 11h30','Apresentação do relatório do balanço do fundo social','Sr. Mário Campos'],
+          ['11h30 – 11h35','Momento cultural (música)','Coral da Instituição'],
+          ['11h35 – 12h55','Auscultação dos trabalhadores','Funcionários do Hospital'],
+          ['12h40 – 12h50','Sessão de encerramento','Exmo. Sr. Director do Gabinete Provincial de Saúde ou representante'],
+          ['12h50 – 13h00','Foto de família','Todos'],
+          ['Intervalo','','']
+        ]
+      },
+      {
+        titulo: 'ALMOÇO DE CONFRATERNIZAÇÃO — CARAVELA',
+        icone: '♧',
+        itens: [
+          ['14h10','Concentração e acomodação','Caravela'],
+          ['14h10','Entoação do Hino Nacional','Todos'],
+          ['14h10','Palavras de boas-vindas','Director Geral, Dr. Cardoso'],
+          ['14h20','Homenagem aos funcionários mais destacados do ano e entrega de certificados','A seleccionar'],
+          ['14h40','Homenagem aos chefes de secção e de departamentos','A seleccionar'],
+          ['15h00','Almoço de confraternização','Todos']
+        ]
+      }
+    ];
+
+    function criarModal(){
+      const antigo=document.getElementById('programaAssembleiaAtualizado');
+      if(antigo)antigo.remove();
+      const modal=document.createElement('div');
+      modal.id='programaAssembleiaAtualizado';
+      modal.style.cssText='position:fixed;inset:0;z-index:100002;background:rgba(5,35,27,.76);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px;';
+      const caixa=document.createElement('section');
+      caixa.setAttribute('role','dialog');caixa.setAttribute('aria-modal','true');caixa.setAttribute('aria-labelledby','programaTitulo');
+      caixa.style.cssText='box-sizing:border-box;width:min(100%,760px);max-height:92vh;overflow:auto;background:#f8fbf8;color:#20382d;border-radius:18px;padding:18px 15px 16px;box-shadow:0 18px 55px #0005;border-top:6px solid #087f4b;font-family:inherit;';
+      const topo=document.createElement('div');topo.style.cssText='text-align:center;padding:4px 4px 16px;';
+      const marca=document.createElement('div');marca.textContent='HOSPITAL PROVINCIAL DO CUANZA SUL 17 DE SETEMBRO';marca.style.cssText='font-size:10px;letter-spacing:.8px;font-weight:800;color:#176b43;margin-bottom:8px;';
+      const titulo=document.createElement('h2');titulo.id='programaTitulo';titulo.textContent='PROGRAMA DA ASSEMBLEIA DE TRABALHADORES';titulo.style.cssText='font-size:20px;line-height:1.25;margin:0;color:#087f4b;font-weight:900;';
+      const data=document.createElement('p');data.textContent='18 DE DEZEMBRO DE 2026';data.style.cssText='margin:7px 0 0;color:#a66a20;font-size:12px;font-weight:800;letter-spacing:.7px;';
+      topo.append(marca,titulo,data);caixa.append(topo);
+
+      blocosPrograma.forEach((bloco,idx)=>{
+        const sec=document.createElement('section');sec.style.cssText='margin:0 0 18px;';
+        const h=document.createElement('h3');h.textContent=bloco.icone+'  '+bloco.titulo;h.style.cssText='margin:0 0 9px;padding:11px 12px;border-radius:10px;background:linear-gradient(110deg,#087f4b,#075b38);color:#fff;font-size:13px;line-height:1.35;font-weight:850;';
+        sec.append(h);
+        bloco.itens.forEach((item,i)=>{
+          const linha=document.createElement('article');
+          linha.style.cssText='display:grid;grid-template-columns:minmax(88px, .75fr) minmax(0,2fr);gap:8px;padding:11px 10px;margin:0 0 6px;border:1px solid #e1eee5;border-radius:10px;background:'+(i%2===0?'#edf7e7':'#fff')+';';
+          const hora=document.createElement('div');hora.textContent=item[0];hora.style.cssText='font-size:12px;font-weight:900;color:#087348;line-height:1.45;';
+          const detalhe=document.createElement('div');
+          const actividade=document.createElement('div');actividade.textContent=item[1];actividade.style.cssText='font-size:13px;line-height:1.45;color:#263b30;font-weight:700;';
+          detalhe.append(actividade);
+          if(item[2]){const resp=document.createElement('div');resp.textContent='Responsável: '+item[2];resp.style.cssText='margin-top:5px;font-size:11px;line-height:1.4;color:#68786e;';detalhe.append(resp);}
+          linha.append(hora,detalhe);sec.append(linha);
+        });
+        caixa.append(sec);
+      });
+
+      const local=document.createElement('div');local.style.cssText='padding:13px;border-radius:12px;background:#e5f2e9;border:1px solid #cfe4d5;margin:4px 0 14px;';
+      const localTitle=document.createElement('div');localTitle.textContent='LOCAL';localTitle.style.cssText='font-size:11px;color:#087348;font-weight:900;letter-spacing:.8px;';
+      const localText=document.createElement('div');localText.textContent='Espaço Caravela, Marginal do Sumbe';localText.style.cssText='margin-top:4px;font-size:14px;color:#233b2e;font-weight:800;';
+      local.append(localTitle,localText);caixa.append(local);
+      const nota=document.createElement('p');nota.textContent='Nota: o horário da sessão de encerramento (12h40–12h50) coincide parcialmente com a auscultação dos trabalhadores (11h35–12h55), conforme consta no programa recebido. Convém confirmar este horário com a organização.';nota.style.cssText='font-size:11px;line-height:1.5;color:#8a5b1b;background:#fff7e9;border:1px solid #f0dfbf;border-radius:9px;padding:10px;margin:0 0 13px;';
+      caixa.append(nota);
+      const fechar=document.createElement('button');fechar.type='button';fechar.textContent='Fechar programa';fechar.style.cssText='width:100%;border:0;border-radius:11px;padding:13px;background:#087f4b;color:#fff;font-size:14px;font-weight:850;';
+      fechar.addEventListener('click',()=>modal.remove());modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+      caixa.append(fechar);modal.append(caixa);document.body.append(modal);fechar.focus();
+    }
+
+    document.addEventListener('click',function(e){
+      const alvo=e.target.closest('button,a,[role="button"],.card,.nav-item');
+      if(!alvo)return;
+      const texto=(alvo.innerText||alvo.textContent||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('pt-PT');
+      if(texto.includes('PROGRAMA') && !texto.includes('ASSISTENTE')){
+        e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();criarModal();
+      }
+    },true);
+  })();
 
 
-/* Networking: janela própria e mural responsivo */
-.networking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#092d22d9;padding:clamp(8px,2vw,24px);overflow:auto}
-.networking-modal.open{display:flex;align-items:center;justify-content:center}
-.networking-window{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 80px #001b1270}
-.networking-modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:22px 25px;background:linear-gradient(120deg,#075b38,#087d88);color:white}
-.networking-modal-head h2{margin:4px 0;font-size:clamp(20px,4vw,28px);color:white}
-.networking-modal-head p{margin:0;color:#e4f3ec;font-size:13px}
-.networking-kicker{font-size:10px;letter-spacing:1.5px;color:#d9eee1;font-weight:bold}
-.networking-close{border:1px solid #ffffff77;background:#ffffff20;color:white;width:42px;height:42px;border-radius:50%;font-size:28px;cursor:pointer;flex-shrink:0}
-.networking-compose{padding:20px 25px;background:#f4f8f4;border-bottom:1px solid var(--line)}
-.networking-compose h3,.networking-feed-head h3{margin:0 0 14px;color:var(--deep)}
-.networking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.networking-compose form{max-width:none;gap:10px}
-.photo-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px dashed #9bbda5;border-radius:10px;padding:11px 14px;cursor:pointer;background:white;color:var(--deep)}
-.photo-picker span{font-size:22px;color:var(--green)}.photo-picker small{color:var(--muted);font-weight:normal}
-.photo-preview{margin:5px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.photo-preview img{max-width:220px;max-height:180px;object-fit:cover;border-radius:10px}.photo-preview button{border:0;background:#fff0f0;color:#a3222b;border-radius:8px;padding:8px;cursor:pointer}
-.networking-feed-head{padding:18px 25px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.networking-feed{padding:16px 25px 25px;display:grid;gap:15px}
-.networking-feed .post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}
-.networking-feed .post-photo{width:100%;max-height:430px;object-fit:contain;background:#f0f3f0;border-radius:10px;margin-top:12px}
-.post-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.post-actions a,.post-actions button{font-size:12px;color:var(--green);background:#edf6ef;border:0;border-radius:20px;padding:8px 12px;text-decoration:none;cursor:pointer}
-.comments{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.comments-list{display:grid;gap:8px;margin:8px 0}.comment{font-size:13px;background:#f5f8f5;border-radius:8px;padding:8px 10px}.comment strong{color:var(--deep)}.comment-form{display:flex;gap:8px;max-width:none}.comment-form input{flex:1;min-width:0}.comment-form button{border:0;background:var(--green);color:white;border-radius:9px;padding:0 13px;cursor:pointer}
-body.modal-open{overflow:hidden}
-@media(max-width:560px){.networking-modal{padding:0}.networking-window{width:100%;height:100%;max-height:none;border-radius:0}.networking-modal-head,.networking-compose{padding:17px}.networking-feed-head,.networking-feed{padding-left:17px;padding-right:17px}.networking-fields{grid-template-columns:1fr}.networking-modal-head h2{font-size:21px}}
-
-/* Homenagem aos Reformados 2026 */
-.reformados-intro{max-width:820px;margin:0 auto 24px;text-align:center;color:var(--muted)}
-.reformados-mensagem{background:linear-gradient(135deg,#edf6ef,#f8fbf8);border:1px solid #dce9df;border-left:5px solid var(--gold);border-radius:14px;padding:20px;margin:20px 0 26px}
-.reformados-mensagem h3{margin:0 0 8px;color:var(--deep);text-align:center;letter-spacing:.5px}
-.reformados-mensagem p{margin:8px 0;color:#405b4d}
-.reformados-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.reformado-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 5px 18px #143c260a}
-.reformado-foto-placeholder{width:92px;height:112px;flex:0 0 92px;border-radius:10px;background:#edf3ee;border:1px dashed #a9c5b0;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;color:#60756d;font-size:11px}
-.reformado-info{min-width:0}
-.reformado-info h3{margin:0 0 5px;color:var(--deep);font-size:15px;line-height:1.3}
-.reformado-info p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
-.reformado-numero{display:inline-block;margin-bottom:5px;color:#9a7a35;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
-.reformados-fecho{text-align:center;margin:25px 0 4px;color:var(--deep)}
-@media(max-width:650px){.reformados-lista{grid-template-columns:1fr}.reformado-card{padding:12px}.reformado-foto-placeholder{width:82px;height:100px;flex-basis:82px}}
-
-/* Janela exclusiva da homenagem aos Reformados 2026 */
-.reformados-modal{display:none;position:fixed;inset:0;z-index:1200;background:#082f25e8;padding:clamp(8px,2vw,24px);overflow-y:auto}
-.reformados-modal.show{display:flex;align-items:flex-start;justify-content:center}
-.reformados-janela{position:relative;width:min(920px,100%);margin:auto;background:#f8fbf8;border-radius:20px;padding:clamp(17px,3vw,30px);box-shadow:0 24px 80px #001b1270;max-height:none}
-.reformados-topo{display:flex;justify-content:flex-end;margin:-5px -5px 8px}
-.reformados-fechar{border:0;border-radius:50%;width:42px;height:42px;background:#e7f1e9;color:#075b38;font-size:27px;line-height:1;cursor:pointer}
-.reformados-modal .reformados-mensagem{margin-top:18px}
-@media(max-width:560px){.reformados-modal{padding:0}.reformados-janela{width:100%;min-height:100%;border-radius:0;padding:17px}.reformados-topo{margin:0 0 8px}}
-
-
-</style>
-</head>
-<body>
-<header><div class="top"><div class="brand"><img src="logotipo-hospital.jpg" alt="Logótipo do Hospital"><div><strong>HOSPITAL PROVINCIAL</strong><span>DO CUANZA SUL 17 DE SETEMBRO</span></div></div><button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="nav" aria-label="Navegação principal"><button class="active" onclick="go('inicio',this)">Início</button><button onclick="go('mensagem',this)">Mensagem</button><button onclick="go('programa',this)">Programa</button><button onclick="go('networking',this)">Networking</button><button onclick="openReformados()">Reformados 2026</button><a id="navDrive" href="#" target="_blank" rel="noopener">Galeria</a><a id="navForm" href="#" target="_blank" rel="noopener">Avaliação</a><button class="install" id="installBtn">Instalar</button></nav></div></header>
-<main id="inicio"><section class="hero"><div class="hero-inner"><img class="hero-logo" src="logotipo-hospital.jpg" alt="Logótipo institucional"><div class="eyebrow">Encontro institucional · 18 de Dezembro de 2026</div><h1>ASSEMBLEIA DE<br>TRABALHADORES 2026</h1><p>Um espaço de diálogo, participação e compromisso colectivo para fortalecer a qualidade dos serviços e o desenvolvimento institucional.</p><div class="meta"><span>📅 18 de Dezembro de 2026</span><span>🏥 Hospital Provincial do Cuanza Sul</span><span>🤝 Participação e união</span></div><div class="event-status" role="status" aria-live="polite"><span class="event-status-dot" aria-hidden="true"></span><span>ASSEMBLEIA EM CURSO</span></div><p class="event-status-message">Está a decorrer a Assembleia de Trabalhadores 2026. Um momento de união, reconhecimento e valorização de todos os profissionais do Hospital Provincial do Cuanza Sul.</p>
-<div class="actions"><button class="btn primary" onclick="go('mensagem')">✉ Ler mensagem</button><button class="btn" onclick="go('programa')">▤ Consultar programa</button><button class="btn" onclick="go('networking')">♧ Fazer networking</button></div></div></section>
-<section class="wrap"><h2 class="section-title">Explore a plataforma</h2><p class="section-sub">Todas as informações da Assembleia num único espaço. Escolha uma das áreas abaixo para continuar.</p><div class="cards"><div class="card" onclick="go('mensagem')"><div class="ico">✉</div><b>Ler mensagem</b><small>Mensagem de abertura da Direcção</small></div><div class="card" onclick="go('programa')"><div class="ico">▦</div><b>Ver programa</b><small>Horários, temas e intervenções</small></div><div class="card" onclick="go('networking')"><div class="ico">♧</div><b>Networking</b><small>Partilhe mensagens com todos</small></div>
-<!-- NOVO CARTÃO: MELHOR FUNCIONÁRIO DO ANO -->
-<div class="card" id="cardMelhoresFuncionarios" role="button" tabindex="0" aria-label="Ver Melhor funcionário do Ano">
-<div class="ico" style="background:#fff4df;color:#a87932">🏆</div>
-<b>Melhor funcionário do Ano</b>
-<small>Reconhecimento dos profissionais mais destacados de cada serviço</small>
-</div>
-<div class="card" id="cardReformados2026" role="button" tabindex="0" onclick="openReformados()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReformados();}">
-<div class="ico" style="background:#e8f2ec;color:#075b38">♡</div>
-<b>Reformados 2026</b>
-<small>Homenagem aos profissionais que se aposentaram neste ano</small>
-</div>
-<a class="card external-card" id="cardForm" href="#" target="_blank" rel="noopener"><div class="ico">✓</div><b>Avaliar actividade</b><small>Preencha o formulário online</small></a><a class="card external-card" id="cardDrive" href="#" target="_blank" rel="noopener"><div class="ico">▧</div><b>Ver galeria</b><small>Fotografias da Assembleia</small></a></div>
-<section class="panel" id="mensagem"><h2>Mensagem de boas-vindas</h2><p>Caros trabalhadores,</p><p>É com satisfação que vos convidamos a participar na Assembleia de Trabalhadores do Hospital Provincial do Cuanza Sul 17 de Setembro, a realizar-se no dia 18 de Dezembro de 2026.</p><p>Este encontro constitui uma oportunidade para promover o diálogo, a partilha de experiências, a reflexão sobre os desafios institucionais e o reforço do compromisso de todos com a prestação de cuidados de saúde de qualidade.</p><p>Contamos com a participação activa de cada trabalhador.</p><p><strong>A Direcção</strong><br>Hospital Provincial do Cuanza Sul 17 de Setembro</p><div class="notice warning">Obrigado pela atenção! Somos 17 de Setembro, juntos pela saúde de qualidade. Desde 1950 no coração dos Angolanos.✊🏾🤝</div></section>
-<section class="panel programa-natal" id="programa">
-<style>
-.programa-natal{border-top:5px solid var(--green);position:relative;overflow:hidden}
-.programa-natal:before{content:"";position:absolute;right:-35px;top:-38px;width:115px;height:115px;border:14px solid #c62828;border-radius:50%;opacity:.07}
-.programa-natal .programa-cabecalho{text-align:center;padding:5px 0 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.programa-natal .programa-selo{display:inline-block;background:#fff3e7;color:#b3262d;border:1px solid #f0d4b6;border-radius:22px;padding:6px 13px;font-size:12px;font-weight:bold}
-.programa-natal .programa-cabecalho h2{margin:13px 0 5px;color:var(--deep);font-size:clamp(20px,4vw,29px)}
-.programa-natal .programa-subtitulo{margin:0 0 14px;color:var(--muted)}
-.programa-natal .programa-dados{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:var(--deep)}
-.programa-natal .programa-linha{display:grid;grid-template-columns:115px 1fr;gap:12px;padding:13px 4px;border-bottom:1px solid #edf1ed}
-.programa-natal .programa-linha time,.programa-natal .programa-hora{font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums}
-.programa-natal .programa-linha b{color:var(--ink)}
-.programa-natal .programa-linha span{font-size:13px;color:var(--muted)}
-.programa-natal .programa-bloco{margin:16px 0;padding:16px;background:#f2f8f3;border-left:4px solid var(--green);border-radius:10px}
-.programa-natal .programa-bloco h3{margin:2px 0 9px;color:var(--deep);font-size:16px}
-.programa-natal .programa-bloco ul{padding-left:20px;margin:0}
-.programa-natal .programa-bloco li{padding:4px 0;color:var(--ink)}
-.programa-natal .programa-votacao{color:#b3262d}
-.programa-natal .programa-encerramento{background:#fff7ed;border-left-color:#c62828}
-.programa-natal .programa-rodape{text-align:center;color:var(--deep);font-size:13px;margin:20px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
-.programa-natal .programa-assinatura{text-align:center;margin-top:18px;color:var(--ink)}
-@media(max-width:520px){.programa-natal .programa-linha{grid-template-columns:82px 1fr;gap:9px}.programa-natal .programa-bloco{padding:13px}}
-
-/* Networking: janela própria e mural responsivo */
-.networking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#092d22d9;padding:clamp(8px,2vw,24px);overflow:auto}
-.networking-modal.open{display:flex;align-items:center;justify-content:center}
-.networking-window{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 80px #001b1270}
-.networking-modal-head{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:22px 25px;background:linear-gradient(120deg,#075b38,#087d88);color:white}
-.networking-modal-head h2{margin:4px 0;font-size:clamp(20px,4vw,28px);color:white}
-.networking-modal-head p{margin:0;color:#e4f3ec;font-size:13px}
-.networking-kicker{font-size:10px;letter-spacing:1.5px;color:#d9eee1;font-weight:bold}
-.networking-close{border:1px solid #ffffff77;background:#ffffff20;color:white;width:42px;height:42px;border-radius:50%;font-size:28px;cursor:pointer;flex-shrink:0}
-.networking-compose{padding:20px 25px;background:#f4f8f4;border-bottom:1px solid var(--line)}
-.networking-compose h3,.networking-feed-head h3{margin:0 0 14px;color:var(--deep)}
-.networking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.networking-compose form{max-width:none;gap:10px}
-.photo-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px dashed #9bbda5;border-radius:10px;padding:11px 14px;cursor:pointer;background:white;color:var(--deep)}
-.photo-picker span{font-size:22px;color:var(--green)}.photo-picker small{color:var(--muted);font-weight:normal}
-.photo-preview{margin:5px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.photo-preview img{max-width:220px;max-height:180px;object-fit:cover;border-radius:10px}.photo-preview button{border:0;background:#fff0f0;color:#a3222b;border-radius:8px;padding:8px;cursor:pointer}
-.networking-feed-head{padding:18px 25px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.networking-feed{padding:16px 25px 25px;display:grid;gap:15px}
-.networking-feed .post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}
-.networking-feed .post-photo{width:100%;max-height:430px;object-fit:contain;background:#f0f3f0;border-radius:10px;margin-top:12px}
-.post-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.post-actions a,.post-actions button{font-size:12px;color:var(--green);background:#edf6ef;border:0;border-radius:20px;padding:8px 12px;text-decoration:none;cursor:pointer}
-.comments{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.comments-list{display:grid;gap:8px;margin:8px 0}.comment{font-size:13px;background:#f5f8f5;border-radius:8px;padding:8px 10px}.comment strong{color:var(--deep)}.comment-form{display:flex;gap:8px;max-width:none}.comment-form input{flex:1;min-width:0}.comment-form button{border:0;background:var(--green);color:white;border-radius:9px;padding:0 13px;cursor:pointer}
-body.modal-open{overflow:hidden}
-@media(max-width:560px){.networking-modal{padding:0}.networking-window{width:100%;height:100%;max-height:none;border-radius:0}.networking-modal-head,.networking-compose{padding:17px}.networking-feed-head,.networking-feed{padding-left:17px;padding-right:17px}.networking-fields{grid-template-columns:1fr}.networking-modal-head h2{font-size:21px}}
-</style>
-<div class="programa-cabecalho">
-<span class="programa-selo">Assembleia de Trabalhadores · 2026</span>
-<h2>PROPOSTA DO PROGRAMA DA ASSEMBLEIA DE TRABALHADORES</h2>
-<p class="programa-subtitulo">Em alusão ao fim do ano de 2026</p>
-<div class="programa-dados">
-<span><b>Data:</b> 18 de Dezembro de 2026</span>
-<span><b>Local:</b> Sala de Reunião da Unidade Hospitalar</span>
-<span><b>Instituição:</b> Hospital Provincial do Cuanza Sul 17 de Setembro</span>
-</div>
-</div>
-<div class="programa-linha"><time>08h30–09h30</time><div><b>Concentração dos trabalhadores</b></div></div>
-<div class="programa-linha"><time>09h30–10h00</time><div><b>Entrada dos membros do Conselho de Direcção do Hospital e convidados</b></div></div>
-<div class="programa-bloco">
-<div class="programa-hora">10h00</div><h3>SESSÃO DE ABERTURA</h3>
-<ul>
-<li>Hino da República (Angola Avante), seguido de 1 minuto de silêncio;</li>
-<li>Apresentação da Mesa de Presidium — Mestre de Sala (Comunicação e Imagem);</li>
-<li>Discurso de abertura a ser proferido pelo Exmo. Sr. Director-Geral;</li>
-<li>Momento cultural (Grupo Coral);</li>
-<li class="programa-votacao">Votação do Melhor Funcionário do Ano</li>
-<li>Entrega de certificados aos funcionários destacados do ano e reformados.</li>
-</ul>
-</div>
-<div class="programa-linha"><time>11h00–12h00</time><div><b>Apresentação do Relatório Anual de 2026</b><br><span>Chefe de Admissão e Estatística: Eng. Fialho</span></div></div>
-<div class="programa-linha"><time>12h00–12h30</time><div><b>Apresentação do Relatório do Balanço do Fundo Social</b><br><span>Sr. Mário Campos</span></div></div>
-<div class="programa-linha"><time>12h30–12h40</time><div><b>Momento cultural (Música)</b></div></div>
-<div class="programa-linha"><time>12h40–13h40</time><div><b>Auscultação dos trabalhadores</b></div></div>
-<div class="programa-linha"><time></time><div><b>Momento cultural (Poesia)</b></div></div>
-<div class="programa-bloco programa-encerramento">
-<div class="programa-hora">13h40–14h00</div><h3>SESSÃO DE ENCERRAMENTO</h3>
-<ul>
-<li>Exmo. Sr. Director do Gabinete Provincial de Saúde ou seu representante;</li>
-<li>Fotografia de família;</li>
-<li>Almoço de confraternização.</li>
-</ul>
-</div>
-<div class="programa-rodape">FIM DA ACTIVIDADE<br><br>Hospital Provincial 17 de Setembro, em Sumbe, aos 01 de Dezembro de 2026.</div>
-<div class="programa-assinatura"><b>DIRECTOR-GERAL</b><br>Dr. Agostinho D. C. da Silva<br><i>Pneumologista</i></div>
-</section>
-<section class="panel" id="networking">
-<h2>Networking e partilha</h2>
-<p>Partilhe mensagens e fotografias, consulte as publicações dos colegas, comente e descarregue imagens.</p>
-<div class="notice">Nesta fase, não é necessário registo por telefone. Use o seu nome e serviço para participar.</div>
-<button class="btn green" type="button" onclick="openNetworking()">Abrir janela de Networking</button>
-<p class="status" id="networkingStatus" aria-live="polite">Mural de partilha da Assembleia.</p>
-</section>
-<div class="networking-modal" id="networkingModal" aria-hidden="true">
-<div class="networking-window" role="dialog" aria-modal="true" aria-labelledby="networkingTitle">
-<div class="networking-modal-head">
-<div><span class="networking-kicker">ASSEMBLEIA 2026</span><h2 id="networkingTitle">Networking dos Trabalhadores</h2><p>Partilha, união e espírito de equipa</p></div>
-<button type="button" class="networking-close" onclick="closeNetworking()" aria-label="Fechar janela">×</button>
-</div>
-<div class="networking-compose">
-<h3>Nova publicação</h3>
-<form id="postForm">
-<div class="networking-fields"><div><label for="nome">Nome *</label><input id="nome" maxlength="80" required placeholder="O seu nome"></div><div><label for="unidade">Serviço / Unidade</label><input id="unidade" maxlength="100" placeholder="Ex.: Cuidados Intensivos"></div></div>
-<label for="post">Mensagem *</label><textarea id="post" maxlength="1200" required placeholder="Partilhe uma mensagem com os colegas…"></textarea>
-<label class="photo-picker" for="postPhoto"><span>＋</span> Adicionar fotografia <small>JPG, PNG ou WebP · até 5 MB</small></label><input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-<div id="photoPreview" class="photo-preview" hidden><img id="previewImage" alt="Pré-visualização da fotografia selecionada"><button type="button" id="removePhoto">Remover fotografia</button></div>
-<button class="btn green" id="postSubmit" type="submit">Publicar</button>
-</form>
-</div>
-<div class="networking-feed-head"><h3>Mural de publicações</h3><span id="feedStatus" class="status" aria-live="polite">A preparar o mural…</span></div>
-<div id="feed" class="networking-feed" aria-live="polite"><p class="empty">As publicações aparecerão aqui.</p></div>
-</div></div>
-
-<section class="reformados-modal" id="reformados" aria-hidden="true"><div class="reformados-janela"><div class="reformados-topo"><button type="button" class="reformados-fechar" onclick="closeReformados()" aria-label="Fechar homenagem">×</button></div>
-  <div style="text-align:center;margin-bottom:18px">
-    <span style="display:inline-block;background:#edf6ef;color:#075b38;border:1px solid #d7e8dc;border-radius:22px;padding:6px 14px;font-size:11px;font-weight:bold;letter-spacing:1px">HOMENAGEM INSTITUCIONAL · 2026</span>
-    <h2 style="font-size:clamp(23px,4vw,32px);margin:12px 0 5px">REFORMADOS 2026</h2>
-    <p class="reformados-intro">Um tributo aos profissionais que encerram este ano o seu percurso de serviço activo, deixando um legado de dedicação, experiência e compromisso com a saúde.</p>
-  </div>
-  <div class="reformados-mensagem">
-    <h3>MENSAGEM DE HOMENAGEM DA DIRECÇÃO</h3>
-    <p>É com profundo respeito, reconhecimento e gratidão que a Direcção do Hospital Provincial do Cuanza Sul 17 de Setembro presta homenagem aos trabalhadores que, ao longo de muitos anos, dedicaram a sua capacidade, o seu conhecimento e a sua força de trabalho ao serviço desta instituição.</p>
-    <p>Cada etapa do vosso percurso contribuiu para a história e o crescimento do nosso Hospital. Nos diferentes serviços e áreas de actuação, deixaram exemplos de responsabilidade, perseverança, espírito de equipa e compromisso com a missão de cuidar da vida e da saúde da população.</p>
-    <p>A passagem à reforma representa o início de uma nova etapa, mas não apaga a marca que cada um deixa nesta casa. Levam convosco o nosso apreço e a certeza de que o vosso contributo será sempre recordado com estima.</p>
-    <p><strong>Em nome da Direcção e de toda a comunidade hospitalar, apresentamos o nosso sincero agradecimento. Desejamos-vos saúde, paz, alegria e muitas realizações nesta nova fase da vida.</strong></p>
-    <div class="reformados-fecho"><strong>A DIRECÇÃO</strong><br>Hospital Provincial do Cuanza Sul 17 de Setembro</div>
-  </div>
-  <h3 style="text-align:center;color:var(--deep);margin:0 0 16px">OS NOSSOS HOMENAGEADOS</h3>
-  <div class="reformados-lista">
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">01 · Homenageada</span><h3>Dr.ª Maria António Anacleto</h3><p>Enfermeira Especializada de 2.ª Classe</p></div></article>
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">02 · Homenageada</span><h3>Maria da Conceição Fernando Calei</h3><p>Técnica Superior de Diagnóstico e Terapêutica</p></div></article>
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">03 · Homenageado</span><h3>Domingos Maneco</h3><p>Técnico Médio de Enfermagem Especializado de 2.ª Classe</p></div></article>
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">04 · Homenageado</span><h3>Kaki Feliciano Jamba</h3><p>Auxiliar de Limpeza Principal</p></div></article>
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">05 · Homenageado</span><h3>Quartim Júlio Jorge</h3><p>Operador de Lavandaria</p></div></article>
-    <article class="reformado-card"><div class="reformado-foto-placeholder">Espaço reservado<br>para fotografia</div><div class="reformado-info"><span class="reformado-numero">06 · Homenageada</span><h3>Isabel Domingos Capolo</h3><p>Auxiliar de Limpeza</p></div></article>
-  </div>
-  <p class="reformados-fecho">Com estima, respeito e eterna gratidão.<br><strong>Sumbe, 18 de Dezembro de 2026</strong></p>
-</div></section>
-
-</section></main><footer><strong>Hospital Provincial do Cuanza Sul 17 de Setembro</strong><br>Assembleia de Trabalhadores 2026 · 18 de Dezembro<br><span>Portal institucional de informação e participação</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
-<script>
-function openReformados(){
-  const modal=document.getElementById('reformados');
-  if(!modal)return;
-  modal.classList.add('show');
-  modal.setAttribute('aria-hidden','false');
-  document.body.classList.add('modal-open');
-}
-function closeReformados(){
-  const modal=document.getElementById('reformados');
-  if(!modal)return;
-  modal.classList.remove('show');
-  modal.setAttribute('aria-hidden','true');
-  document.body.classList.remove('modal-open');
-}
-document.addEventListener('keydown',function(event){
-  if(event.key==='Escape')closeReformados();
-});
-</script>
-
-</body></html>
+})();
