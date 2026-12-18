@@ -79,13 +79,6 @@ body.modal-open{overflow:hidden}
 @media(max-width:560px){.reformados-modal{padding:0}.reformados-janela{width:100%;min-height:100%;border-radius:0;padding:17px}.reformados-topo{margin:0 0 8px}}
 
 
-
-/* Mensagem de boas-vindas por voz */
-.welcome-audio-btn{position:fixed;right:16px;bottom:16px;z-index:1500;border:0;border-radius:999px;padding:12px 17px;background:#075b38;color:#fff;font-weight:bold;font-size:13px;box-shadow:0 5px 20px #002b1c45;cursor:pointer}
-.welcome-audio-btn:hover{background:#087d88}
-.welcome-audio-btn:focus-visible{outline:3px solid #d0a83d;outline-offset:3px}
-@media(max-width:520px){.welcome-audio-btn{right:12px;bottom:12px;padding:11px 14px;font-size:12px}}
-
 </style>
 </head>
 <body>
@@ -248,8 +241,6 @@ body.modal-open{overflow:hidden}
 </div></section>
 
 </section></main><footer><strong>Hospital Provincial do Cuanza Sul 17 de Setembro</strong><br>Assembleia de Trabalhadores 2026 · 18 de Dezembro<br><span>Portal institucional de informação e participação</span></footer>
-<button class="welcome-audio-btn" id="welcomeAudioBtn" type="button" aria-label="Ouvir novamente a mensagem de boas-vindas">🔊 Ouvir boas-vindas</button>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
 <script>
 function openReformados(){
@@ -269,56 +260,6 @@ function closeReformados(){
 document.addEventListener('keydown',function(event){
   if(event.key==='Escape')closeReformados();
 });
-</script>
-
-
-<script>
-(function(){
-  const mensagem = "Seja muito bem-vinda e muito bem-vindo à Assembleia de Trabalhadores 2026 do Hospital Provincial do Cuanza Sul 17 de Setembro. É uma honra receber a sua visita. Juntos, celebramos a união, o compromisso e a valorização de todos os nossos profissionais. Seja bem-vindo!";
-  const botao = document.getElementById('welcomeAudioBtn');
-  if (!botao) return;
-
-  function escolherVoz(voices){
-    const portugues = voices.filter(v => /^pt(-|_)/i.test(v.lang || ''));
-    const candidatas = portugues.length ? portugues : voices;
-    const nomesFemininos = /female|luciana|joana|helena|maria|francisca|sofia|clara|vitoria|victoria|catarina|ana/i;
-    return candidatas.find(v => nomesFemininos.test(v.name || '')) ||
-           candidatas.find(v => /^pt-PT/i.test(v.lang || '')) ||
-           candidatas.find(v => /^pt/i.test(v.lang || '')) || null;
-  }
-
-  function falar(){
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      botao.textContent = 'Áudio não suportado neste navegador';
-      botao.disabled = true;
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const fala = new SpeechSynthesisUtterance(mensagem);
-    const vozes = window.speechSynthesis.getVoices();
-    fala.voice = escolherVoz(vozes);
-    fala.lang = 'pt-PT';
-    fala.rate = 0.92;
-    fala.pitch = 1.08;
-    fala.volume = 1;
-    fala.onstart = () => { botao.textContent = '🔊 A ouvir mensagem…'; };
-    fala.onend = () => { botao.textContent = '🔊 Ouvir novamente'; };
-    fala.onerror = () => { botao.textContent = '🔊 Toque para ouvir boas-vindas'; };
-    window.speechSynthesis.speak(fala);
-  }
-
-  botao.addEventListener('click', falar);
-
-  // Tenta reproduzir a mensagem ao entrar. Alguns navegadores exigem um toque do visitante.
-  window.addEventListener('load', function(){
-    setTimeout(falar, 900);
-  });
-
-  // Recarrega as vozes quando o navegador as disponibiliza.
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = function(){};
-  }
-})();
 </script>
 
 </body></html>
