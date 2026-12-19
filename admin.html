@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075b38"><title>Administração | Portal HPCS</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#173b32;background:#f3f7f3}*{box-sizing:border-box}body{margin:0}.top{background:#075b38;color:#fff;padding:20px;text-align:center}.top h1{font-size:22px;margin:0}.top p{margin:6px 0 0;font-size:13px;color:#e1f1e7}.wrap{max-width:850px;margin:24px auto;padding:0 14px}.card{background:#fff;border:1px solid #dce8de;border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #143c260d}.card h2{margin:0 0 12px;color:#075b38;font-size:18px}label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #cbdacf;border-radius:9px;font:inherit}textarea{min-height:180px;resize:vertical}button{border:0;border-radius:9px;background:#087b45;color:white;padding:12px 17px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#e8f1ea;color:#075b38}button.danger{background:#a62929}.muted{font-size:12px;color:#68796f}.status{padding:10px;border-radius:8px;background:#edf6ef;margin-top:12px;font-size:13px;white-space:pre-wrap}.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.post{border:1px solid #e0e9e1;padding:12px;border-radius:10px;margin:9px 0}.post p{white-space:pre-wrap}.tag{font-size:11px;color:#64776b}
+</style>
+</head>
+<body>
+<header class="top"><h1>PAINEL DE ADMINISTRAÇÃO</h1><p>Hospital Provincial do Cuanza Sul 17 de Setembro · Assembleia 2026</p></header>
+<main class="wrap">
+<section class="card" id="loginBox">
+<h2>Acesso reservado</h2>
+<p class="muted">Entre com a conta administrativa criada no Supabase.</p>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="username" value="antoniobaptistamorais@gmail.com">
+<label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" placeholder="A sua palavra-passe">
+<button id="loginBtn">Entrar</button><p class="muted">Não partilhe a palavra-passe com ninguém.</p>
+</section>
+<section class="card hidden" id="dashboard">
+<div class="row"><div><h2>Gestão do portal</h2><p class="muted" id="who"></p></div><div style="text-align:right"><button class="secondary" id="reloadBtn">Actualizar dados</button><button class="danger" id="logoutBtn">Terminar sessão</button></div></div>
+<div class="card"><h2>Mensagem da Direcção</h2><label for="messageText">Texto da mensagem</label><textarea id="messageText"></textarea><button data-save="direction_message">Guardar mensagem</button></div>
+<div class="card"><h2>Programa da Assembleia</h2><p class="muted">Escreva o programa completo, incluindo horários, actividades e responsáveis. A publicação pública deve ser ligada ao conteúdo guardado.</p><label for="programmeText">Texto do programa</label><textarea id="programmeText"></textarea><button data-save="programme_text">Guardar programa</button></div>
+<div class="card"><h2>Melhores funcionários e médicos</h2><p class="muted">Formato JSON: lista de objectos com categoria, nome e descrição. Exemplo: [{"categoria":"Imagiologia","nome":"Nome do funcionário","descricao":"Funcionário destacado"}]</p><label for="employeesText">Lista em JSON</label><textarea id="employeesText" spellcheck="false"></textarea><button data-save="employees_json">Guardar lista de homenageados</button></div>
+<div class="card"><h2>Reformados 2026</h2><p class="muted">Formato JSON: lista de objectos com nome e funcao. Exemplo: [{"nome":"Nome completo","funcao":"Função exercida"}]</p><label for="retireesText">Lista em JSON</label><textarea id="retireesText" spellcheck="false"></textarea><button data-save="retirees_json">Guardar lista de reformados</button></div>
+<div class="card"><h2>Networking — publicações</h2><p class="muted">Pode consultar e apagar publicações. A eliminação é definitiva.</p><button class="secondary" id="loadPostsBtn">Carregar publicações</button><div id="postsList"></div></div>
+<div id="status" class="status" role="status">Sessão não iniciada.</div>
+</section>
+<p class="muted">A segurança de leitura e edição é aplicada pelas políticas RLS do Supabase. Esta página não contém chave secreta.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>
